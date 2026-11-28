@@ -2,9 +2,9 @@
 
 ## Execução do Código
 ### Para executar o código basta usar o comando: 
-* docker compose up
+* docker compose up \
 ### Para ele buildar os containeres junto de executar o projeto, é só adicionar a flag --build:
-* docker compose up --build
+* docker compose up --build \
 ### Para a execução não obstruir e ocupar o terminal, é só adicionar a flag -d:
 * docker compose up -d --build
 
@@ -15,7 +15,6 @@
 
 # Para rodar os testes:
 * docker compose exec backend python manage.py test
-
 
 # Migrações
 Ao clonar o repositório, basta fazer o comando:
@@ -35,7 +34,6 @@ e finalizar com um:
 * git push -u origin 'nome-da-branch'
 
 
-
 ## Configuração
 
 Configurei o settings.py do django já para usar o banco de dados criado no container docker. Configurei o nginx, fiz os dockerfiles do django e do next. Fiz o docker-compose do projeto em dois arquivos, .yml para ambiente de desenvolvimento e .prod.yml para ambiente de produção.
@@ -45,7 +43,6 @@ Comfigurei o sistema de logging do django para salvar e fazer rotação de arqui
 * App inventory criado para lidar com tudo referente a estoque
 * App products para lidar com a tabela Produto, a qual alimentará o catálogo do site
 * App orders, esse app vai lidar com os pedidos dos clientes
-
 
 # Arquitetura
 
@@ -58,3 +55,4 @@ O projeto Django é dividido em Apps, com cada app cuidando de uma parte do proj
 O Postgres é o banco de dados usado pelo projeto.
 
 Nginx é o proxy reverso do projeto, ele recebe as requisições e decide se passa para o frontend, para o backend e ainda serve os arquivos estáticos para o django.
+
