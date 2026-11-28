@@ -56,7 +56,7 @@ class CRUDViewsTestCase(APITestCase):
 
     def csrf_token_request(self):
         # método auxiliar para pegar o csrf token
-        #  
+        #
         csrf_request = client_csrf.get(self.csrf_url)
         csrf_token = csrf_request.data['csrf_token']
 

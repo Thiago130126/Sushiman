@@ -13,3 +13,4 @@ django-redisboard==9.0.0
 argon2-cffi==23.1.0
 argon2-cffi-bindings==21.2.0
 Faker==40.54.0
+pillow==11.3.0
