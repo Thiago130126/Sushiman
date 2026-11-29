@@ -13,6 +13,26 @@
 
 # Em desenvolvimento o projeto pode ser acessado pela rota localhost:8080
 
+# Para rodar os testes:
+* docker compose exec backend python manage.py test
+
+# Migrações
+Ao clonar o repositório, basta fazer o comando:
+docker compose exec backend python manage.py migrate
+
+## Versionamento & Branchs
+com o comando:
+* git switch -c 'nome-da-branch'
+
+você altera a branc
+depois só fazer os comandos normais:
+* git add .
+* git commit -m 'Mensagem'
+
+e finalizar com um:
+
+* git push -u origin 'nome-da-branch'
+
 
 ## Configuração
 
@@ -20,10 +40,19 @@ Configurei o settings.py do django já para usar o banco de dados criado no cont
 Comfigurei o sistema de logging do django para salvar e fazer rotação de arquivos de logs. Deixei pronto .env.examples com algumas explicações do que colocar em cada variável.
 * Já deixei pronta a arquitetura de hierarquia de componentes com as pastas atoms, molecules, organisms e pages.
 * Também deixei criado o app accounts que ficará responsável por lidar com o usuário
+* App inventory criado para lidar com tudo referente a estoque
+* App products para lidar com a tabela Produto, a qual alimentará o catálogo do site
+* App orders, esse app vai lidar com os pedidos dos clientes
 
+# Arquitetura
 
-# GitHub
+O Projeto é divido em NextJS, Django, Nginx, PostgreSQL; Tudo orquestrado via Docker.
+Com o app Next está o frontend, organizado em uma arquitetura de componentes chamada de design Atômico; atoms/ molecules/ organisms/ pages/
+normalmente usam templates em vez de pages, mas eu prefiro chamar a pasta de pages.
 
-## Branch Main
+O projeto Django é dividido em Apps, com cada app cuidando de uma parte do projeto. No projeto Django está a API e a lógica dos dados.
 
-A main está protegida de qualquer commit, para fazer um commit no repositório, na pasta do código, precisa criar umar nova branch com o comando git checkout -b 'nome'
+O Postgres é o banco de dados usado pelo projeto.
+
+Nginx é o proxy reverso do projeto, ele recebe as requisições e decide se passa para o frontend, para o backend e ainda serve os arquivos estáticos para o django.
+
