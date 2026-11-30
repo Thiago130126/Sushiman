@@ -15,7 +15,7 @@ class ProdutoAdminSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 'O preço deve ser maior que zero.'
             )
-        return Value
+        return value
 
 class ProdutoCardapioSerializer(serializers.ModelSerializer):
     class Meta:
