@@ -13,7 +13,7 @@ class ProdutoAdminSerializer(serializers.ModelSerializer):
     def validate_preco(self, value):
         if value <= 0:
             raise serializers.ValidationError(
-                'O preço deve ser um valor positivo e maior que zero.'
+                'O preço deve ser maior que zero.'
             )
         return Value
 
