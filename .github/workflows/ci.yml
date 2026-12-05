@@ -8,6 +8,10 @@ jobs:
   backend:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: sushiman_django
+
     services:
       postgres:
         image: postgres:16
@@ -53,6 +57,10 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+
+    default:
+      run:
+        working-directory: sushiman_next
     
     steps: 
     - name: Baixar código
