@@ -59,11 +59,13 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'rest_framework_simplejwt.token_blacklist',
+    'django_extensions',
 
     'accounts.apps.AccountsConfig',
     'inventory.apps.InventoryConfig',
     'products.apps.ProductsConfig',
     'orders.apps.OrdersConfig',
+    'patch_notes.apps.PatchNotesConfig',
 ]
 
 CORS_ALLOWED_ORIGINS = lista_config('ORIGINS')

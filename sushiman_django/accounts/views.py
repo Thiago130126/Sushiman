@@ -11,7 +11,7 @@ from django.middleware.csrf import get_token
 from django.contrib.auth import get_user_model
 from rest_framework.routers import DefaultRouter
 from rest_framework.viewsets import ModelViewSet, ViewSet
-from .serializer import UserRegisterSerializer, CustomUserSerializer
+from .serializers import UserRegisterSerializer, CustomUserSerializer
 from rest_framework.generics import CreateAPIView
 from .authentication import CSRFRequired, CookieJWTAuthentication
 from django.contrib.auth import authenticate

@@ -1,5 +1,5 @@
 import faker
-from ..serializer import UserRegisterSerializer, ProfileSerializer, CustomUserSerializer
+from ..serializers import UserRegisterSerializer, ProfileSerializer, CustomUserSerializer
 from ..models import Profile
 from django.contrib.auth import get_user_model
 from django.test import TestCase

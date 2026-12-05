@@ -1,7 +1,7 @@
 import faker
 from django.test import TestCase
 from ..models import Ingrediente, Receita, ReceitaIngrediente
-from ..serializer import IngredienteSerializer, ReceitaSerializer, EntradaEstoqueSerializer, PerdaSerializer, ReceitaIngredienteSerializer
+from ..serializers import IngredienteSerializer, ReceitaSerializer, EntradaEstoqueSerializer, PerdaSerializer, ReceitaIngredienteSerializer
 from decimal import Decimal
 
 """
