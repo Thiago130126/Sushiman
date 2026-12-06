@@ -2,7 +2,7 @@ from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from accounts.authentication import CookieJWTAuthentication
 from rest_framework.permissions import AllowAny, IsAdminUser
 from .models import Produto
-from .serializer import ProdutoAdminSerializer, ProdutoCardapioSerializer
+from .serializers import ProdutoAdminSerializer, ProdutoCardapioSerializer
 
 # Create your views here.
 

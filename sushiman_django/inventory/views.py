@@ -2,7 +2,7 @@ from rest_framework.viewsets import ModelViewSet
 from accounts.authentication import CookieJWTAuthentication
 from rest_framework.permissions import IsAdminUser
 from . import models
-from . import serializer
+from . import serializers
 
 # Create your views here.
 
@@ -11,24 +11,24 @@ class IngredienteCRUDView(ModelViewSet):
     authentication_classes = [CookieJWTAuthentication]
     permission_classes = [IsAdminUser]
     queryset = models.Ingrediente.objects.all()
-    serializer_class = serializer.IngredienteSerializer
+    serializer_class = serializers.IngredienteSerializer
 
 class EntradaEstoqueCRUDView(ModelViewSet):
     authentication_classes = [CookieJWTAuthentication]
     permission_classes = [IsAdminUser]
-    serializer_class = serializer.EntradaEstoqueSerializer
+    serializer_class = serializers.EntradaEstoqueSerializer
     queryset = models.EntradaEstoque.objects.all()
 
 class PerdaCRUDView(ModelViewSet):
     authentication_classes = [CookieJWTAuthentication]
     permission_classes = [IsAdminUser]
-    serializer_class = serializer.PerdaSerializer
+    serializer_class = serializers.PerdaSerializer
     queryset = models.Perda.objects.all()
 
 class ReceitaCRUDView(ModelViewSet):
     authentication_classes = [CookieJWTAuthentication]
     permission_classes = [IsAdminUser]
-    serializer_class = serializer.ReceitaSerializer
+    serializer_class = serializers.ReceitaSerializer
     queryset = models.Receita.objects.all()
 
 # sim, o CRUD das 4 tabelas está escrito entre as linhas 10 e 32

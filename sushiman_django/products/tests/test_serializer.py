@@ -1,8 +1,8 @@
 from django.test import TestCase
-from ..serializer import ProdutoAdminSerializer, ProdutoCardapioSerializer
+from ..serializers import ProdutoAdminSerializer, ProdutoCardapioSerializer
 import faker
 from ..models import Produto
-from inventory.serializer import ReceitaSerializer
+from inventory.serializers import ReceitaSerializer
 from inventory.models import Ingrediente
 
 fake_data = faker.Faker()
