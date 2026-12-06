@@ -75,7 +75,7 @@ jobs:
       run: npm ci
 
     - name: Rodar testes
-      run: npm run test:ci
+      run: npm run test
 
     - name: Fazer o build
       run: npm run build
