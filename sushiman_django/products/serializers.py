@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import Produto
-from inventory.serializer import ReceitaSerializer
+from inventory.serializers import ReceitaSerializer
 
 class ProdutoAdminSerializer(serializers.ModelSerializer):
     receita_detalhes = ReceitaSerializer(source='receita', read_only=True)

@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.validators import MinValueValidator
+from decimal import Decimal
 
 # Create your models here.
 
@@ -41,7 +43,7 @@ class Receita(models.Model):
 class ReceitaIngrediente(models.Model):
     receita = models.ForeignKey(Receita, related_name='itens', on_delete=models.CASCADE)
     ingrediente = models.ForeignKey(Ingrediente, on_delete=models.PROTECT)
-    quantidade = models.DecimalField(max_digits=10, decimal_places=3)
+    quantidade = models.DecimalField(max_digits=10, decimal_places=3, validators=[MinValueValidator(Decimal('0.001'))])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -59,8 +61,8 @@ class EntradaEstoque(models.Model):
         on_delete=models.PROTECT,
         related_name='entradas'
     )
-    quantidade = models.DecimalField(max_digits=10, decimal_places=3)
-    preco = models.DecimalField(max_digits=10, decimal_places=2)
+    quantidade = models.DecimalField(max_digits=10, decimal_places=3, validators=[MinValueValidator(Decimal('0.001'))])
+    preco = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))])
     validade = models.DateField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -85,7 +87,7 @@ class Perda(models.Model):
         related_name='perdas'
     )
     motivo = models.CharField(max_length=200)
-    quantidade = models.DecimalField(max_digits=10, decimal_places=3)
+    quantidade = models.DecimalField(max_digits=10, decimal_places=3, validators=[MinValueValidator(Decimal('0.001'))])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

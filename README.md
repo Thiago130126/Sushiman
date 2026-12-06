@@ -24,7 +24,7 @@ docker compose exec backend python manage.py migrate
 com o comando:
 * git switch -c 'nome-da-branch'
 
-você altera a branc
+você altera a branch
 depois só fazer os comandos normais:
 * git add .
 * git commit -m 'Mensagem'
@@ -56,3 +56,11 @@ O Postgres é o banco de dados usado pelo projeto.
 
 Nginx é o proxy reverso do projeto, ele recebe as requisições e decide se passa para o frontend, para o backend e ainda serve os arquivos estáticos para o django.
 
+
+# Cobertura de testes
+Os testes foram criados são para os serializers e para as views. Se as views criadas foram através do ModelViewSet, então eles cobrem as regras aplicadas através das configurações
+
+O app Patch_Notes conta com testes para o Model também.
+
+# Lógica do Sistema
+Para gerenciar o estoque, é utilizado um método de livro-razão com uma estrutura FIFO para decidir em quais entradas de estoque o sistema da baixa
