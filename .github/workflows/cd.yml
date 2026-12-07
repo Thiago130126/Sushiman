@@ -11,13 +11,13 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Configurar SSH
         env:
-          SSH_KEY: ${{ VPS_SSH_KEY }}
-          KNOWN_HOSTS: ${{ VPS_KNOWN_HOSTS }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
@@ -31,9 +31,12 @@ jobs:
         run: |
           ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" 'bash -s' << 'EOF'
           set -euo pipefail
-          cd /opt/proxy_edge
+          cd /opt/sushiman
+          export COMPOSE_FILE=docker-compose.prod.yml
           git pull --ff-only origin main
+          docker compose build
+          docker compose run --rm -T backend python manage.py migrate --noinput < /dev/null
           docker compose up -d
-          docker compose exec -T proxy_reverso nginx -t < /dev/null
-          docker compose exec -T proxy_reverso nginx -s reload < /dev/null
+          docker compose exec -T backend python manage.py collectstatic --noinput < /dev/null
+          docker image prune -f
           EOF

@@ -41,7 +41,6 @@ services:
     container_name: frontend_sushiman
     env_file:
       - ./sushiman_next/.env
-      - ./sushiman_next/.env.local
     depends_on:
       - backend
   
