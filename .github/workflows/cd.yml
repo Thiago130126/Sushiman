@@ -1,12 +1,12 @@
 name: Deploy Sushiman
 
 on:
-  pull_request:
+  push:
     branches: [main]
 
 concurrency:
   group: deploy-sushiman
-  cancle-in-progress: false
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -16,3 +16,24 @@ jobs:
     steps:
       - name: Configurar SSH
         env:
+          SSH_KEY: ${{ VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+        
+      - name: Deploy na VPS
+        env:
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" 'bash -s' << 'EOF'
+          set -euo pipefail
+          cd /opt/proxy_edge
+          git pull --ff-only origin main
+          docker compose up -d
+          docker compose exec -T proxy_reverso nginx -t < /dev/null
+          docker compose exec -T proxy_reverso nginx -s reload < /dev/null
+          EOF
