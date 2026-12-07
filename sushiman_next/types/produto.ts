@@ -1,0 +1,1 @@
+export type Produto = { id: number; nome: string; preco?: number | string; descricao?: string };

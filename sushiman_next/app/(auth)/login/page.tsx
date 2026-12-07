@@ -1,7 +1,11 @@
+import LoginForm from "@/components/molecules/LoginForm";
+
 export default function LoginPage(){
     return (
         <div>
-            Aqui será a página de login
+            <h1>Login</h1>
+
+            <LoginForm/>
         </div>
     );
 }

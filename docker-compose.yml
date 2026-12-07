@@ -42,6 +42,8 @@ services:
     build: 
       context: ./sushiman_next
       target: deps
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
     restart: always
     container_name: frontend
     command: npm run dev -- --webpack -H 0.0.0.0
