@@ -4,27 +4,34 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/utils/api-client";
-import { redirect } from "next/dist/server/api-utils";
+import { useRouter } from "next/router";
 
 export default function LoginForm() {
     const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [email, setEmail] = useState('');
+    const [password, setSenha] = useState('');
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        const router = useRouter();
+
         e.preventDefault();
         try {
             const response = await api.post(
                 "accounts/login/",
-                
+                {
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                }
             );
 
             if (!response.ok){
                 toast.error("Email ou senha inválidos");
+                return;
             }
 
-            if (response.ok){
-                redirect("/");
-                toast.success("Login realizado com sucesso");
-            }
+            toast.success("Login realizado com sucesso");
+            router.push('/');
+
         }catch(error){
             console.log("Falha interna ao fazer login: ", error);
             toast.error("Falha interna ao tentar logar");
@@ -35,7 +42,7 @@ export default function LoginForm() {
         <form onSubmit={handleSubmit}>
         <label htmlFor="email_input">
             <p>Digite seu email:</p>
-            <input type="email" id="email_input" name="email" placeholder="exemplo@gmail.com" />
+            <input type="email" id="email_input" name="email" placeholder="exemplo@gmail.com" onChange={(e) => setEmail(e.target.value)} />
         </label>
 
         <label htmlFor="password_input">
@@ -45,6 +52,7 @@ export default function LoginForm() {
             id="password_input"
             placeholder="sua senha"
             name="password"
+            onChange={(e) => setSenha(e.target.value)}
             />
             <button
             type="button"
