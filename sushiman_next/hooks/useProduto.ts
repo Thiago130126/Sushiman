@@ -24,7 +24,7 @@ export function useProdutos(){
                 const data = await response.json()
                 setProdutos(Array.isArray(data) ? data: data.results ?? []);
             }catch(e: unknown){
-                setErro(e.message);
+                setErro(e instanceof Error ? e.message : "Erro desconhecido");
             }finally{
                 setCarregando(false)
             }
