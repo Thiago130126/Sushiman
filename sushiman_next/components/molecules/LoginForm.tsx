@@ -4,15 +4,15 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/utils/api-client";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setSenha] = useState('');
+    const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        const router = useRouter();
 
         e.preventDefault();
         try {

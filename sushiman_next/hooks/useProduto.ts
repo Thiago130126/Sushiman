@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 import { api } from "@/utils/api-client";
 
+interface ProdutoProps{
+    id: number;
+    nome: string;
+    preco: number;
+    descricao?: string;
+}
+
 export function useProdutos(){
-    const [produtos, setProdutos] = useState([]);
-    const [erro, setErro] = useState(null);
+    const [produtos, setProdutos] = useState<ProdutoProps[]>([]);
+    const [erro, setErro] = useState<string | null>(null);
     const [carregando, setCarregando] = useState(true);
 
     useEffect(() => {
