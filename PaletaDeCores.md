@@ -7,7 +7,7 @@ Branco usado nas fontes
 #868686
 
 Branco usado nos preços
-#E3D5CA
+#F1E3D7
 
 Preto principal usado de fundo
 #070607

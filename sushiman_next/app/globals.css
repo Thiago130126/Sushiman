@@ -2,5 +2,14 @@
 
 body{
     background-color: #070607;
-    color: #F1F1F1;
+    color: #F6F6F6;
+}
+
+
+@theme{
+    --color-salmao: #F87141;
+    --color-branco-fontes: #F6F6F6;
+    --color-branco-precos: #F1E3D7;
+    --color-preto-principal: #070607;
+    --color-preto-secundario: #0A090A;
 }

@@ -1,7 +1,8 @@
 export default function AdminHomePage(){
+
     return(
         <div>
-            Página principal do painel de admin
+            <h2>Acesso permitido ao painel de admin</h2>
         </div>
     );
 }
