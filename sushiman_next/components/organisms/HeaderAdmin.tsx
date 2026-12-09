@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 const links = [
     {href: "/admin/inventory", label: "Inventario"},
     {href: "/admin/finance", label: "Financeiro"},
+    {href: "/admin", label: "Home"},
     {href: "/admin/users", label: "Usuario"},
-    {href: "/admin", label: "Patch Notes"},
+    {href: "/admin/patch_notes", label: "Patch Notes"},
 ];
 
 export default function HeaderAdmin(){
