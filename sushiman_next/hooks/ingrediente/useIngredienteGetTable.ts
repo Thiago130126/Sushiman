@@ -9,9 +9,12 @@ export function useIngredienteGetTable(){
     const [ingredientes, setIngrediente] = useState<Ingrediente[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
+    const [versao, setVersao] = useState(0);
 
     useEffect(() => {
         async function GetIngredientes() {
+            let autorizado = false;
+            
             try{
                 const request = await api.get("inventory/ingredientes/");
 
@@ -35,20 +38,22 @@ export function useIngredienteGetTable(){
                 }
 
                 const request_data = await request.json();
-                console.log(request_data);
-
                 setIngrediente(request_data);
+                autorizado = true;
+
             }catch(e: unknown){
                 setErro(e instanceof Error ? e.message : "Erro desconhecido");
                 toast.error("Falha interna ao carregar os ingredientes", {
                     id: "falha-interna"
                 });
             }finally{
-                setCarregando(false);
+                if (autorizado){
+                    setCarregando(false);
+                } 
             }
         }
         GetIngredientes();
-    }, []);
+    }, [versao]);
 
-    return { ingredientes, carregando, erro }
+    return { ingredientes, carregando, erro, setVersao }
 }
