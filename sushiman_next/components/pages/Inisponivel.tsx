@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Construction } from "lucide-react";
 
-export default function RecursoIndisponivel() {
+interface RecursoIndisponivelProps{
+    rota: string;
+}
+
+export default function RecursoIndisponivel({ rota = "/admin/" }: RecursoIndisponivelProps) {
     const container = "flex min-h-[70vh] items-center justify-center px-4";
     const card = "flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-salmao/30 bg-preto-destaque/70 p-8 text-center shadow-2xl shadow-salmao/5";
     const icone_wrapper = "relative flex h-20 w-20 items-center justify-center";
@@ -27,7 +31,7 @@ export default function RecursoIndisponivel() {
                     Sinto muito, mas esse recurso está indisponível no momento. Ainda é um trabalho em andamento...
                 </p>
 
-                <Link href="/admin" className={botao}>
+                <Link href={rota} className={botao}>
                     Voltar ao painel
                 </Link>
             </div>

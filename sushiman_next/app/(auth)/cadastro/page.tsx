@@ -1,7 +1,9 @@
+import RecursoIndisponivel from "@/components/pages/Inisponivel";
+
 export default function LoginPage(){
     return (
         <div>
-            Aqui será a página de cadastro
+            <RecursoIndisponivel rota="/"/>
         </div>
     );
 }

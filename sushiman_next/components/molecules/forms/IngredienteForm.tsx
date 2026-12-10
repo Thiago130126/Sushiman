@@ -23,7 +23,7 @@ export default function IngredienteForm({ onCriado, ingredienteInicial }: Ingred
     const {nomeIngrediente, options, setNomeIngrediente, setOptions} = useIngredienteForm({ingredienteInicial});
     const router = useRouter();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const post_response = await registrarIngrediente({
             nome_ingrediente:nomeIngrediente,
