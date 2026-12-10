@@ -2,14 +2,15 @@
 
 import ButtonSalvar from "@/components/atoms/ButtonSalvar";
 import { useIngredienteForm, registrarIngrediente } from "@/hooks/ingrediente/useIngredienteForm";
-import { UnidadeMedida } from "@/types/ingrediente";
+import { Ingrediente, UnidadeMedida } from "@/types/ingrediente";
 import { useRouter } from "next/navigation";
 
 interface IngredienteFormProps{
     onCriado: () => void;
+    ingredienteInicial: Ingrediente;
 }
 
-export default function IngredienteForm({ onCriado }: IngredienteFormProps){
+export default function IngredienteForm({ onCriado, ingredienteInicial }: IngredienteFormProps){
     const container = "w-full";
     const form = "flex flex-col gap-6 gap-y-40";
     const campos = "flex flex-col gap-5 gap-y-20";
@@ -19,7 +20,7 @@ export default function IngredienteForm({ onCriado }: IngredienteFormProps){
     const select = `${input} scheme-dark cursor-pointer`;
     const opcao = "bg-preto-principal text-branco-precos";
 
-    const {nomeIngrediente, options, setNomeIngrediente, setOptions} = useIngredienteForm();
+    const {nomeIngrediente, options, setNomeIngrediente, setOptions} = useIngredienteForm({ingredienteInicial});
     const router = useRouter();
 
     const handleSubmit = async (e) => {
@@ -27,7 +28,8 @@ export default function IngredienteForm({ onCriado }: IngredienteFormProps){
         const post_response = await registrarIngrediente({
             nome_ingrediente:nomeIngrediente,
             unidade_medida:options,
-            router
+            router,
+            ingredienteInicial
         });
 
         if(post_response){
