@@ -3,8 +3,6 @@ import FalhaRequisicao from "../atoms/FalhaRequisicao";
 import LoaderSection from "../molecules/LoaderSection";
 import { SquarePen } from 'lucide-react';
 import { Trash2 } from 'lucide-react';
-import ModalMoldura from "../molecules/ModalMoldura";
-import IngredienteForm from "../molecules/forms/IngredienteForm";
 
 interface TableContentProps{
     lista_ingredientes: Ingrediente[];

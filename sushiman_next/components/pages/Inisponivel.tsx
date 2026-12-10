@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Construction } from "lucide-react";
 
 interface RecursoIndisponivelProps{
-    rota: string;
+    rota?: string;
 }
 
 export default function RecursoIndisponivel({ rota = "/admin/" }: RecursoIndisponivelProps) {

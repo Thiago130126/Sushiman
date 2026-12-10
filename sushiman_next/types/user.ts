@@ -1,0 +1,1 @@
+export type User = {id: number, email: string, first_name: string, last_name: string, data_nascimento: string, is_staff: boolean, is_superuser: boolean};

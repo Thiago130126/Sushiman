@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Ingrediente } from "@/types/ingrediente";
 import { toast } from "sonner";
+import handleAuthResponse from "@/utils/handleAuthResponse";
 
 export function useIngredienteGetTable(){
     const router = useRouter();
@@ -16,28 +17,14 @@ export function useIngredienteGetTable(){
             let autorizado = false;
             
             try{
-                const request = await api.get("inventory/ingredientes/");
+                const response = await api.get("inventory/ingredientes/");
 
-                if(request.status === 401){
-                    router.push("/login/");
-                    toast.error("Precisa estar logado para acessar essa área",
-                        {id: "sessao-expirada"}
-                    );
-                    return;
-                }
-                if(request.status === 403){
-                    router.push("/");
-                    toast.error("Você não tem autorização para acessar essa área",
-                        {id: "sem-autorizacao"}
-                    );
-                    return;
+                if (handleAuthResponse(response, router)) return;
+                if(!response.ok){
+                    throw new Error(`Falha na requisição: ${response.status}`);
                 }
 
-                if(!request.ok){
-                    throw new Error(`Falha na requisição: ${request.status}`);
-                }
-
-                const request_data = await request.json();
+                const request_data = await response.json();
                 setIngrediente(request_data);
                 autorizado = true;
 

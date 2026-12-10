@@ -1,5 +1,5 @@
 interface LoaderSectionProps{
-    children: React.ReactNode;
+    children?: React.ReactNode;
 }
 
 export default function LoaderSection({children}: LoaderSectionProps){
