@@ -4,7 +4,7 @@ Salmão usado nos tírulos
 #F87141
 
 Branco usado nas fontes
-#868686
+#F6F6F6
 
 Branco usado nos preços
 #F1E3D7

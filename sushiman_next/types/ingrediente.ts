@@ -1,0 +1,1 @@
+export type Ingrediente = { id: number, nome: string, unidade_medida: string};
