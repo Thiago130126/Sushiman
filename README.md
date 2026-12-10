@@ -2,9 +2,9 @@
 
 ## Execução do Código
 ### Para executar o código basta usar o comando: 
-* docker compose up \
+* docker compose up 
 ### Para ele buildar os containeres junto de executar o projeto, é só adicionar a flag --build:
-* docker compose up --build \
+* docker compose up --build 
 ### Para a execução não obstruir e ocupar o terminal, é só adicionar a flag -d:
 * docker compose up -d --build
 

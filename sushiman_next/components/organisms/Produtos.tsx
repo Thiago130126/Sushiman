@@ -1,4 +1,4 @@
-import { useProdutos } from "@/hooks/useProduto";
+import { useProdutos } from "@/hooks/produto/useProduto";
 import LoadingPage from "../pages/Loading";
 
 export default function ListaProdutos(){

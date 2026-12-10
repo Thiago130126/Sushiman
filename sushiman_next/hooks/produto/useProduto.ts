@@ -18,7 +18,7 @@ export function useProdutos(){
             try{
                 const response = await api.get("products/");
                 if (!response.ok){
-                    throw new Error(`Falha ao carregar os produtos: ${response.status}`)
+                    throw new Error(`Falha ao carregar os produtos: ${response.status}`);
                 }
 
                 const data = await response.json()
@@ -26,7 +26,7 @@ export function useProdutos(){
             }catch(e: unknown){
                 setErro(e instanceof Error ? e.message : "Erro desconhecido");
             }finally{
-                setCarregando(false)
+                setCarregando(false);
             }
         }
         load();
