@@ -1,13 +1,17 @@
 export default function LoaderSection(){
+    const container = "flex flex-col items-center justify-center gap-12 py-16";
+
     return(
-        <div className="pyramid-loader">
-            <div className="wrapper">
-                <span className="side side1"></span>
-                <span className="side side2"></span>
-                <span className="side side3"></span>
-                <span className="side side4"></span>
-                <span className="shadow"></span>
-            </div>  
+        <div className={container} role="status" aria-label="Carregando">
+            <div className="honeycomb">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
         </div>
     );
 }

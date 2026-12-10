@@ -1,12 +1,14 @@
 import { Ingrediente } from "@/types/ingrediente"; 
 import FalhaRequisicao from "../atoms/FalhaRequisicao";
+import LoaderSection from "../molecules/LoaderSection";
 
 interface TableContentProps{
     lista_ingredientes: Ingrediente[];
     erro: boolean;
+    carregando: boolean;
 }
 
-export default function TableIngrediente({ lista_ingredientes, erro }: TableContentProps){
+export default function TableIngrediente({ lista_ingredientes, erro, carregando }: TableContentProps){
     const tabela = "w-full min-w-[480px] text-left text-sm sm:text-base";
     const cabecalho = "bg-salmao/10 text-salmao uppercase text-xs tracking-wider";
     const th = "px-4 py-3 font-semibold";
@@ -26,6 +28,16 @@ export default function TableIngrediente({ lista_ingredientes, erro }: TableCont
                 </td>
             </tr>
         );
+    }else if(carregando){
+
+        conteudo = (
+            <tr>
+                <td colSpan={3}>
+                    <LoaderSection/>
+                </td>
+            </tr>
+        ) 
+
     }else if (lista_ingredientes.length === 0){
         conteudo = (
             <tr>

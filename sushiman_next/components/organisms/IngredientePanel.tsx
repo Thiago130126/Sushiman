@@ -2,7 +2,6 @@
 
 import TableIngrediente from "../molecules/TableIngrediente";
 import { useIngredienteGetTable } from "@/hooks/ingrediente/useIngredienteGetTable";
-import LoaderSection from "../molecules/LoaderSection";
 import ModalMoldura from "../molecules/ModalMoldura";
 import { useState } from "react";
 import IngredienteForm from "../molecules/forms/IngredienteForm";
@@ -16,10 +15,7 @@ export default function IngredientePanel(){
     const titulo = "text-lg sm:text-xl font-semibold text-branco-fontes";
     const botao = "rounded-md bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal transition-all duration-200 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salmao";
     const tabela_wrapper = "overflow-x-auto";
-
-    if (carregando){
-        return <LoaderSection/>
-    }
+    
 
     return(
         <section className={painel}>
@@ -29,8 +25,9 @@ export default function IngredientePanel(){
                     Adicionar
                 </button>
             </div>
+
             <div className={tabela_wrapper}>
-                <TableIngrediente lista_ingredientes={ingredientes} erro={erro !== null}/>
+                <TableIngrediente lista_ingredientes={ingredientes} erro={erro !== null} carregando={carregando}/>
             </div>
 
             <ModalMoldura aberto={modalAberto} onFechar={() => setModalAberto(false)}>
