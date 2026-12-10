@@ -1,41 +1,22 @@
 "use client";
 
-import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
-import { api } from "@/utils/api-client";
 import { useRouter } from "next/navigation";
+import { useLoginState } from "@/hooks/auth/useLogin";
+import { LoginPost } from "@/hooks/auth/useLogin";
+
 
 export default function LoginForm() {
-    const [mostrarSenha, setMostrarSenha] = useState(false);
-    const [email, setEmail] = useState('');
-    const [password, setSenha] = useState('');
+    const { email, password, mostrarSenha, setEmail, setPassword, setMostrarSenha } = useLoginState();
     const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-
         e.preventDefault();
-        try {
-            const response = await api.post(
-                "accounts/login/",
-                {
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email, password })
-                }
-            );
 
-            if (!response.ok){
-                toast.error("Email ou senha inválidos");
-                return;
-            }
-
-            toast.success("Login realizado com sucesso");
-            router.push('/');
-
-        }catch(error){
-            console.log("Falha interna ao fazer login: ", error);
-            toast.error("Falha interna ao tentar logar");
-        }
+        await LoginPost({
+            email, password, router
+        });
+        
     }
 
     return (
@@ -52,7 +33,7 @@ export default function LoginForm() {
                 id="password_input"
                 placeholder="sua senha"
                 name="password"
-                onChange={(e) => setSenha(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                 type="button"
