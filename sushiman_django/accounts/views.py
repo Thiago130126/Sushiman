@@ -2,7 +2,7 @@ from django.shortcuts import get_object_or_404
 import logging
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from rest_framework.response import Response
 from rest_framework import status
 from decouple import config
@@ -15,7 +15,10 @@ from .serializers import UserRegisterSerializer, CustomUserSerializer
 from rest_framework.generics import CreateAPIView
 from .authentication import CSRFRequired, CookieJWTAuthentication
 from django.contrib.auth import authenticate
-from .utils import set_auth_cookies, delete_cookies
+from .utils import set_auth_cookies, delete_cookies, toggle_user_permission
+from rest_framework.viewsets import ModelViewSet
+from .permissions import IsSuperUser
+from rest_framework.decorators import action
 
 
 logger = logging.getLogger(__name__)
@@ -192,7 +195,12 @@ class UserDeleteView(APIView):
                 user_id = user.id
                 token = RefreshToken(refresh_token)
                 token.blacklist()
-                user.delete()
+                if user.is_staff:
+                    user = toggle_user_permission('is_active', user)
+                    user.save(update_fields=["is_active"])
+                    logger.warning("Conta de ADM desativada, ID: %s", user_id)
+                else:
+                    user.delete()
             except TokenError:
                 logger.warning("Tentativa de deletar conta usando um token inválido, ID: %s", request.user.id)
                 return Response({'erro': 'Token inválido'}, status=status.HTTP_401_UNAUTHORIZED)
@@ -206,3 +214,57 @@ class UserDeleteView(APIView):
 
         logger.info("Usuario deletado com sucesso; ID: %s", user_id)
         return response
+
+
+class UsersAdminViewSet(ModelViewSet):
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [IsAdminUser]
+    serializer_class = CustomUserSerializer
+    queryset = User.objects.all()
+    http_method_names = ['get', 'patch', 'delete', 'head', 'options', 'trace']
+
+    @action(methods=['patch'], detail=True, url_path="change-staff", url_name="change-staff", permission_classes=[IsSuperUser])
+    def change_a_staff(self, request, pk):
+        # apenas super usuário podem acessar esse método
+        # basicamente, ele permite alterar o valor de is_staff de outro usuário
+
+        user = self.get_object()
+        user = toggle_user_permission('is_staff', user)
+        user.save(update_fields=["is_staff"])
+
+        logger.warning("Permissão de staff alterada, ID do usuário alterado: %s", user.id)
+
+        return Response({'message': 'Permissão alterada com sucesso'}, status=status.HTTP_200_OK)
+
+    @action(methods=['patch'], detail=True, url_path="change-superuser", url_name="change-superuser", permission_classes=[IsSuperUser])
+    def change_super_user(self, request, pk):
+        # apenas super usuário podem acessar esse método
+        # basicamente, ele permite alterar o valor de is_superuser de outro usuário
+
+        user = self.get_object()
+        user = toggle_user_permission('is_superuser', user)
+        user.save(update_fields=["is_superuser"])
+
+        logger.warning("Permissão de super usuário alterada, ID do usuário alterado: %s", user.id)
+
+        return Response({'message': 'Permissão alterada com sucesso'}, status=status.HTTP_200_OK)
+    
+    @action(methods=['patch'], detail=True, url_path="change-is-active", url_name="change-is-active", permission_classes=[IsAdminUser])
+    def change_is_active(self, request, pk):
+        # apenas super usuário podem acessar esse método
+        # basicamente, ele permite alterar o valor de is_superuser de outro usuário
+
+        request_user = request.user
+
+        user = self.get_object()
+
+        if(user.is_superuser and not request_user.is_superuser):
+            logger.warning("Tentativa de um usuário is_staff ID: %s; de alterar o campo is_active de um super usuario: %s", request_user.id, user.id)
+            return Response({'erro': 'Você não tem permissão para desativar um super usuario'}, status=status.HTTP_403_FORBIDDEN)
+
+        user = toggle_user_permission('is_active', user)
+        user.save(update_fields=["is_active"])
+
+        logger.warning("Permissão de is_active alterada, ID do usuário alterado: %s", user.id)
+
+        return Response({'message': 'Permissão alterada com sucesso'}, status=status.HTTP_200_OK)

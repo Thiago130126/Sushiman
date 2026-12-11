@@ -54,6 +54,11 @@ docker compose exec backend python manage.py show_urls
 | `/api/accounts/profile/me/` | `accounts.views.UserProfileView` | `accounts:profile_user` |
 | `/api/accounts/refresh/` | `accounts.views.RefreshView` | `accounts:refresh_token` |
 | `/api/accounts/register/` | `accounts.views.RegisterUserView` | `accounts:register_user` |
+| `/api/accounts/account/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-list` |
+| `/api/accounts/account/<pk>/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-detail` |
+| `/api/accounts/account/<pk>/change-is-active/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-is-active` |
+| `/api/accounts/account/<pk>/change-staff/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-staff` |
+| `/api/accounts/account/<pk>/change-superuser/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-superuser` |
 
 ## App Inventory
 
