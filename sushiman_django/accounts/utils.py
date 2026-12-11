@@ -36,3 +36,22 @@ def delete_cookies(response, cookies_names=None):
         response.delete_cookie(cookie)
 
     return response
+
+
+def toggle_user_permission(atributo, user):
+    # essa função vai alterar um atributo de permissão de um objeto de usuário
+    # trabalho incompleto
+    # usar getattr e setattr
+    # to com sono
+    # com esse desacoplamento a view de deletar conta poderá desativar uma conta admin ao invés de apaga-la
+
+    allowed_attributes = ["is_staff", "is_active", "is_superuser"]
+
+    if atributo not in allowed_attributes:
+        raise ValueError(f"Campo inválido. Campos permitidos: {allowed_attributes}")
+
+
+    valor_campo = getattr(user, atributo)
+    setattr(user, atributo, not valor_campo)
+
+    return user

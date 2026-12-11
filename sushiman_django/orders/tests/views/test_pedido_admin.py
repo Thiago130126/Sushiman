@@ -233,5 +233,3 @@ class PedidoAdminViewTestCase(APITestCase):
         self.assertEqual(action_status.status_code, status.HTTP_200_OK)
 
 
-
-

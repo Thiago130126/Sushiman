@@ -14,8 +14,8 @@ class ProfileSerializer(serializers.ModelSerializer):
 class CustomUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'email', 'first_name', 'last_name', 'data_nascimento', 'is_staff', 'is_superuser']
-        read_only_fields = ['id', 'email', 'is_staff', 'is_superuser']
+        fields = ['id', 'email', 'first_name', 'last_name', 'data_nascimento', 'is_staff', 'is_superuser', 'is_active']
+        read_only_fields = ['id', 'email', 'is_staff', 'is_superuser', 'is_active']
 
 class UserRegisterSerializer(serializers.ModelSerializer):
     confirm_password = serializers.CharField(
