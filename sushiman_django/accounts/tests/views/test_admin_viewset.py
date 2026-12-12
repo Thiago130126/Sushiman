@@ -287,3 +287,16 @@ class UserAdminViewSetTestCase(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(self.admin2.is_active, True)
+
+    def test_banir_a_propria_conta(self):
+        # garantir que um Admin não vá banir a própria conta
+
+        client = self.authenticate(login_admin)
+        csrf_token = self.csrf_token_request()
+
+        response = client.patch(
+            reverse("accounts:users-admin-change-is-active", kwargs={'pk': self.admin.id}),
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)

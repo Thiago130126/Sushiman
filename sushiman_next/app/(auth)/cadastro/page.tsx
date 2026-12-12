@@ -1,6 +1,6 @@
 import RecursoIndisponivel from "@/components/pages/Inisponivel";
 
-export default function LoginPage(){
+export default function CadastroPage(){
     return (
         <div>
             <RecursoIndisponivel rota="/"/>

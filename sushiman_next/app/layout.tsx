@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from 'sonner';
 
+// fundo igual ao do cardápio
+const fundo = "bg-preto-principal bg-[url('/fundo.png')] bg-repeat min-h-screen min-h-full flex flex-col";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -24,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning  className="min-h-full flex flex-col">
+      <body suppressHydrationWarning  className={fundo}>
         {children}
         <Toaster theme="dark" position="top-right" richColors closeButton />
       </body>

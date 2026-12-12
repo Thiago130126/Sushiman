@@ -24,16 +24,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div>
             <HeaderAdmin/>
             {children}
-            <div>
-                
-                {user && Object.entries(user).map(([campo, valor]) => (
-                    <div key={campo}>
-                        <dt>{campo}: {typeof valor === "boolean" ? (valor ? "Sim" : "Não") : valor}</dt>
-                    </div>
-                ))}
-
-                {http}
-            </div>
         </div>
     );
 }

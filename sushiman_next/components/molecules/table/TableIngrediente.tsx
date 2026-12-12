@@ -1,6 +1,6 @@
 import { Ingrediente } from "@/types/ingrediente"; 
-import FalhaRequisicao from "../atoms/FalhaRequisicao";
-import LoaderSection from "../molecules/LoaderSection";
+import FalhaRequisicao from "@/components/atoms/FalhaRequisicao";
+import LoaderSection from "@/components/molecules/LoaderSection";
 import { SquarePen } from 'lucide-react';
 import { Trash2 } from 'lucide-react';
 
@@ -46,7 +46,7 @@ export default function TableIngrediente({ lista_ingredientes, erro, carregando,
     }else if (lista_ingredientes.length === 0){
         conteudo = (
             <tr>
-                <td colSpan={3} className={vazio}>
+                <td colSpan={5} className={vazio}>
                     Ainda não há ingredientes cadastrados
                 </td>
             </tr>
