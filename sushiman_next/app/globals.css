@@ -15,6 +15,11 @@ body{
     --color-nori: #1C2A1E;
 }
 
+@theme inline {
+    --font-jp: var(--font-noto-serif-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+
 /* From Uiverse.io by boryanakrasteva */ 
 @-webkit-keyframes honeycomb {
     0%,
