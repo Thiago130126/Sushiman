@@ -36,7 +36,7 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         try:
             validate_password(value)
         except ValidationError as e:
-            raise serializers.ValidationError(list(e.message))
+            raise serializers.ValidationError(list(e.messages))
         return value
 
 

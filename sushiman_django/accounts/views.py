@@ -262,6 +262,10 @@ class UsersAdminViewSet(ModelViewSet):
             logger.warning("Tentativa de um usuário is_staff ID: %s; de alterar o campo is_active de um super usuario: %s", request_user.id, user.id)
             return Response({'erro': 'Você não tem permissão para desativar um super usuario'}, status=status.HTTP_403_FORBIDDEN)
 
+        if(request_user == user):
+            logger.warning("Tentativa de um usuário ADMIN: %s; de se banir da API, ID: %s", request_user.id, user.id)
+            return Response({'erro': 'Você não pode desativar a própria conta, idiota'}, status=status.HTTP_400_BAD_REQUEST)
+
         user = toggle_user_permission('is_active', user)
         user.save(update_fields=["is_active"])
 

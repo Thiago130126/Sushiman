@@ -6,8 +6,8 @@ interface RecursoIndisponivelProps{
 }
 
 export default function RecursoIndisponivel({ rota = "/admin/" }: RecursoIndisponivelProps) {
-    const container = "flex min-h-[70vh] items-center justify-center px-4";
-    const card = "flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-salmao/30 bg-preto-destaque/70 p-8 text-center shadow-2xl shadow-salmao/5";
+    const container = "flex min-h-[70vh] items-center justify-center";
+    const card = "flex w-full max-w-md flex-col items-center gap-5 rounded-xl border border-salmao/30 bg-preto-principal p-8 text-center shadow-2xl shadow-salmao/5";
     const icone_wrapper = "relative flex h-20 w-20 items-center justify-center";
     const icone_brilho = "absolute inset-0 rounded-full bg-salmao/20 animate-ping";
     const icone_fundo = "relative flex h-20 w-20 items-center justify-center rounded-full border border-salmao/40 bg-salmao/10";
