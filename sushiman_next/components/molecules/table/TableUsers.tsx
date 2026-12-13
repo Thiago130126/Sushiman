@@ -9,9 +9,11 @@ interface TableUsersProps{
     erro: boolean;
     carregando: boolean;
     onEditar: (usuario: User) => void;
+    onToggleActive: (usuario: User) => void;
+    onToggleStaff: (usuario: User) => void;
 }
 
-export default function TableUsers({ lista_usuarios, erro, carregando, onEditar }: TableUsersProps){
+export default function TableUsers({ lista_usuarios, erro, carregando, onEditar, onToggleActive, onToggleStaff }: TableUsersProps){
     const vazio = "px-4 py-10 text-center text-branco-fontes/50 italic";
     const linha = "border-t border-salmao/10 transition-colors duration-150 hover:bg-salmao/5";
     const td = "px-4 py-3 text-branco-fontes whitespace-nowrap text-center";
@@ -61,14 +63,14 @@ export default function TableUsers({ lista_usuarios, erro, carregando, onEditar 
                     <td className={td}>{usuario.last_name}</td>
                     <td className={td}>{usuario.email}</td>
                     <td className={td}>
-                        <button className={botao_icone} aria-label={usuario.is_active ? "Desativar usuário" : "Ativar usuário"}>
+                        <button className={botao_icone} aria-label={usuario.is_active ? "Desativar usuário" : "Ativar usuário"} onClick={() => onToggleActive(usuario)}>
                             {usuario.is_active
                                 ? <CircleCheck size={20} className={positivo} />
                                 : <CircleX size={20} className={negativo} />}
                         </button>
                     </td>
                     <td className={td}>
-                        <button className={botao_icone} aria-label={usuario.is_staff ? "Remover admin" : "Tornar admin"}>
+                        <button className={botao_icone} aria-label={usuario.is_staff ? "Remover admin" : "Tornar admin"} onClick={() => onToggleStaff(usuario)}>
                             {usuario.is_staff
                                 ? <ShieldCheck size={20} className={positivo} />
                                 : <ShieldOff size={20} className={negativo} />}
