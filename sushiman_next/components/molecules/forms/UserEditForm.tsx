@@ -9,9 +9,11 @@ import { useRouter } from "next/navigation";
 interface UserEditFormProps {
     onAtualizado: () => void;
     usuarioIniical: User;
+    onToggleStatus: () => void;
+    onConfirmarExcluir: () => void;
 }
 
-export default function UserEditForm({ onAtualizado, usuarioIniical }: UserEditFormProps) {
+export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleStatus, onConfirmarExcluir }: UserEditFormProps) {
     const { nome, sobrenome, email, dataNascimento, staff, active, superUser, setNome, setSobrenome, setEmail, setDataNascimento, setStaff, setActive, setSuperUser } = useUserEditForm({ usuarioInicial:usuarioIniical });
     const router = useRouter();
 
@@ -29,12 +31,13 @@ export default function UserEditForm({ onAtualizado, usuarioIniical }: UserEditF
     const toggle = "flex items-center justify-between gap-3 rounded-lg border border-branco-fontes/10 bg-preto-principal px-4 py-3 text-sm font-medium text-branco-fontes/60 cursor-pointer transition-all duration-200 hover:border-salmao/40 active:scale-[0.98] aria-pressed:border-green-400/40 aria-pressed:bg-green-400/5 aria-pressed:text-branco-fontes focus-visible:outline focus-visible:outline-2 focus-visible:outline-salmao";
     const positivo = "text-green-400";
     const negativo = "text-branco-fontes/30";
-    const acoes = "border-t border-salmao/20 pt-6";
+    const acoes = "border-t border-salmao/20 pt-6 flex justify-between";
 
     const handleToggleActive = async () => {
         const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"is-active", status:"is_active"});
 
         if(ok){
+            onToggleStatus();
             setActive((v) => !v);
         }
     }
@@ -42,13 +45,19 @@ export default function UserEditForm({ onAtualizado, usuarioIniical }: UserEditF
     const handleToggleStaff = async () => {
         const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"staff", status:"is_staff"});
 
-        if(ok) return setStaff((v) => !v);
+        if(ok){
+            onToggleStatus();
+            setStaff((v) => !v);
+        }
     }
 
     const handleToggleSuperUser = async () => {
         const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"superuser", status:"is_superuser"});
 
-        if(ok) return setSuperUser((v) => !v);
+        if(ok){
+            onToggleStatus();
+            setSuperUser((v) => !v);
+        }
     }
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -123,6 +132,9 @@ export default function UserEditForm({ onAtualizado, usuarioIniical }: UserEditF
 
                 <div className={acoes}>
                     <ButtonSalvar>Salvar alterações</ButtonSalvar>
+                    <ButtonSalvar is_exclusao={true} buttonType="button" onClick={onConfirmarExcluir}>
+                        Deletar Usuario
+                    </ButtonSalvar>
                 </div>
             </form>
         </div>

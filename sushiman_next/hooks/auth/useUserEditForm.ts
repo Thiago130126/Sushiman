@@ -72,8 +72,8 @@ export async function PatchUserForm({ usuario, router }: PatchUserFormProps){
 
         return true;
     }catch(e: unknown){
-        toast.error(`Falha na requisição, ao atualizar um usuário`, {id: "Falha-requisicao"});
-        console.error(`Falha na requisição: ${e}`);
-        return false;
+            toast.error(`Falha na requisição, ao atualizar um usuário`, {id: "Falha-requisicao"});
+            console.error(`Falha na requisição: ${e}`);
+            return false;
     }
 }
