@@ -5,7 +5,9 @@ import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function RegisterForm(){
-    const { nome, sobrenome, email, senha, confirmSenha, mostrarSenha, setNome, setSobrenome, setEmail, setSenha, setConfirmSenha, setMostrarSenha } = useRegisterForm();
+    const { nome, sobrenome, email, senha, confirmSenha, mostrarSenha, erros,
+        setNome, setSobrenome, setEmail, setSenha, setConfirmSenha, setMostrarSenha, setErros
+    } = useRegisterForm();
     const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -19,7 +21,12 @@ export default function RegisterForm(){
             "confirm_password": confirmSenha
         }
 
-        RegisterPost({ user, router });
+        setErros({});
+
+        const dados = await RegisterPost({ user, router });
+        if(dados){
+            setErros(dados);
+        }
     }
 
     const formulario = "flex w-full flex-col gap-8 rounded-lg border border-salmao/20 bg-preto-destaque p-6 shadow-lg shadow-black/40 sm:p-8";
@@ -44,6 +51,7 @@ export default function RegisterForm(){
                             value={nome} onChange={(e) => setNome(e.target.value)}
                             className={input}
                         />
+                        {erros.first_name && <p className="text-sm text-red-400">{erros.first_name[0]}</p>}
                     </label>
                     <label htmlFor="last_name" className={campo}>
                         <span className={texto_label}>Sobrenome</span>
@@ -52,6 +60,7 @@ export default function RegisterForm(){
                             value={sobrenome} onChange={(e) => setSobrenome(e.target.value)}
                             className={input}
                         />
+                        {erros.last_name && <p className="text-sm text-red-400">{erros.last_name[0]}</p>}
                     </label>
                 </div>
 
@@ -62,6 +71,7 @@ export default function RegisterForm(){
                         value={email} onChange={(e) => setEmail(e.target.value)}
                         className={input}
                     />
+                    {erros.email && <p className="text-sm text-red-400">{erros.email[0]}</p>}
                 </label>
 
                 <div className={campo}>
@@ -72,6 +82,7 @@ export default function RegisterForm(){
                             value={senha} onChange={(e) => setSenha(e.target.value)}
                             className={input_senha}
                         />
+                        {erros.password && <p className="text-sm text-red-400">{erros.password[0]}</p>}
                         <button type="button" onClick={() => setMostrarSenha((v) => !v)}
                             aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
                             className={botao_olho}
@@ -88,6 +99,7 @@ export default function RegisterForm(){
                         value={confirmSenha} onChange={(e) => setConfirmSenha(e.target.value)}
                         className={input}
                     />
+                    {erros.confirm_password && <p className="text-sm text-red-400">{erros.confirm_password[0]}</p>}
                 </label>
             </div>
 
@@ -96,5 +108,4 @@ export default function RegisterForm(){
             </button>
         </form>
     );
-
 }

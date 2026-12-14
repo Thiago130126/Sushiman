@@ -14,7 +14,7 @@ export default async function DeleteUser({ userId, router }: DeleteUserPros){
             `accounts/account/${userId}/`
         )
 
-        if(handleAuthResponse(response, router)) return false;
+        if(await handleAuthResponse(response, router, "acao")) return false;
         if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
 
         if(response.ok){

@@ -300,3 +300,29 @@ class UserAdminViewSetTestCase(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_superUser_rebaixar_a_si_mesmo(self):
+        # isso é para garantir que um superusuário não vá rebaixar a si mesmo
+
+        client = self.authenticate(login_admin)
+        csrf_token = self.csrf_token_request()
+
+        response = client.patch(
+            reverse("accounts:users-admin-change-superuser", kwargs={'pk': self.admin.id}),
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_admin_deletar_contas_fail(self):
+        # um usuário admin não deve poder deletar contas de outros usuários
+
+        client = self.authenticate(login_staff)
+        csrf_token = self.csrf_token_request()
+
+        response = client.delete(
+            reverse("accounts:users-admin-detail", kwargs={'pk': self.admin.id}),
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)

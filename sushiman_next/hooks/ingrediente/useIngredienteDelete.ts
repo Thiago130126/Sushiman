@@ -16,7 +16,7 @@ export default async function DeleteIngrediente({id, router}: useDeleteIngredien
             `inventory/ingredientes/${id}/`
         )
 
-        if(handleAuthResponse(response, router)) return;
+        if(await handleAuthResponse(response, router, "acao")) return;
         if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
 
         return true;
