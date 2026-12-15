@@ -8,7 +8,7 @@ export function useLoginState(){
     const [password, setPassword] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
 
-    return { email, password, mostrarSenha, setEmail, setPassword, setMostrarSenha }
+    return { email, password, mostrarSenha, setEmail, setPassword, setMostrarSenha };
 }
 
 type AppRouter = ReturnType<typeof useRouter>
@@ -29,16 +29,18 @@ export async function LoginPost({ email, password, router }: LoginPostProps){
             }
         );
 
+        const data = await response.json();
+
         if (!response.ok){
-            toast.error("Email ou senha inválidos");
+            toast.error(`${data.erro}`, {id: 'falhao no login'});
             return;
         }
 
-        toast.success("Login realizado com sucesso");
+        toast.success("Login realizado com sucesso", {id: 'sucesso no login'});
         router.push('/');
 
     }catch(error){
         console.log("Falha interna ao fazer login: ", error);
-        toast.error("Falha interna ao tentar logar");
+        toast.error("Falha interna ao tentar logar", {id: 'falhao interna no login'});
     }
 } 

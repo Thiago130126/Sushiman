@@ -223,6 +223,12 @@ class UsersAdminViewSet(ModelViewSet):
     queryset = User.objects.all()
     http_method_names = ['get', 'patch', 'delete', 'head', 'options', 'trace']
 
+    # a ideia aqui é que a permissão para deletar um usuário seja apenas de Super Usuário e não de admin
+    def get_permissions(self):
+        if self.action == "destroy":
+            return [IsSuperUser()]
+        return super().get_permissions()
+
     @action(methods=['patch'], detail=True, url_path="change-staff", url_name="change-staff", permission_classes=[IsSuperUser])
     def change_a_staff(self, request, pk):
         # apenas super usuário podem acessar esse método
@@ -241,7 +247,14 @@ class UsersAdminViewSet(ModelViewSet):
         # apenas super usuário podem acessar esse método
         # basicamente, ele permite alterar o valor de is_superuser de outro usuário
 
+        request_user = request.user
+
         user = self.get_object()
+
+        if(user == request_user):
+            logger.warning("Tentativa de um Super Usuario: %s; de tirar a prórpia permissão de SuperUser da API, ID: %s", request_user.id, user.id)
+            return Response({'erro': 'Você não pode tirar a própria permissão de superusuario, idiota'}, status=status.HTTP_400_BAD_REQUEST)
+
         user = toggle_user_permission('is_superuser', user)
         user.save(update_fields=["is_superuser"])
 

@@ -3,10 +3,14 @@
 
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import extrairMensagem from "./extrairMensagem";
 
+type ContextoAuth = "pagina" | "acao";
 type AppRouter = ReturnType<typeof useRouter>
 
-export default function handleAuthResponse(response: Response, router: AppRouter){
+export default async function handleAuthResponse(response: Response, router: AppRouter, contexto: ContextoAuth = "pagina"){
+
+    if(response.status !== 401 && response.status !== 403) return false;
 
     if(response.status === 401){
         router.push("/login/");
@@ -14,11 +18,15 @@ export default function handleAuthResponse(response: Response, router: AppRouter
         return true;
     }
 
-    if(response.status === 403){
+    if(contexto === "pagina"){
         router.push("/");
-        toast.error("Você não tem autorização para acessar essa página", {id: "sem-autorizacao"});
+        toast.error("Você não tem autorização para acessar essa página", { id: "sem-autorizacao" });
         return true;
     }
 
-    return false;
+    const request_data = await response.clone().json().catch(() => null);
+    const mensagem = extrairMensagem(request_data);
+    toast.error(mensagem ?? "Você não tem permissão para realizar essa ação", { id: "acao-negada" });
+
+    return true
 }

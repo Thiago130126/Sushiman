@@ -1,4 +1,4 @@
-Django==5.2.1
+Django==5.2.20
 django-extensions==3.2.3
 django-redis==7.0.0
 djangorestframework==3.17.1
