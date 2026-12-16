@@ -54,6 +54,6 @@ export async function RegisterPost({ user, router }: RegisterPostProps){
     }catch(error){
         console.log("Falha interna ao criar conta: ", error);
         toast.error("Falha interna ao tentar criar conta");
-        return null;
+        return null; 
     }
 }
