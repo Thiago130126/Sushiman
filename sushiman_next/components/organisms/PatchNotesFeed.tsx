@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { Deletar } from "@/hooks/patch_notes/useDelete";
 
 export default function PatchNotesFeed() {
-    const { patchNotes, carregando, erro, setVersao } = usePatchNotes({});
+    const { patchNotes, carregando, erro, setVersao } = usePatchNotes();
     const [modoModal, setModoModal] = useState<"form" | "confirmar_excluir" | "confirmar_publicar" | null>(null);
     const [patchSelecionado, setPatchSelecionado] = useState<PatchNote | null>(null);
     const router = useRouter()
