@@ -59,6 +59,7 @@ docker compose exec backend python manage.py show_urls
 | `/api/accounts/account/<pk>/change-is-active/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-is-active` |
 | `/api/accounts/account/<pk>/change-staff/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-staff` |
 | `/api/accounts/account/<pk>/change-superuser/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-change-superuser` |
+| `/api/accounts/account/update-last-patch/` | `accounts.views.UsersAdminViewSet` | `accounts:users-admin-update-last-patch` |
 
 ## App Inventory
 
@@ -95,6 +96,7 @@ docker compose exec backend python manage.py show_urls
 | `/api/patch_notes/patch_notes/` | `patch_notes.views.PatchNoteCRUDViewSet` | `patch_notes:admin-patch-list` |
 | `/api/patch_notes/patch_notes/<pk>/` | `patch_notes.views.PatchNoteCRUDViewSet` | `patch_notes:admin-patch-detail` |
 | `/api/patch_notes/patch_notes/<pk>/publicar/` | `patch_notes.views.PatchNoteCRUDViewSet` | `patch_notes:admin-patch-publicar` |
+| `/api/patch_notes/patch_notes/last-post/` | `patch_notes.views.PatchNoteCRUDViewSet` | `patch_notes:admin-patch-last-post` |
 
 ## App Products
 

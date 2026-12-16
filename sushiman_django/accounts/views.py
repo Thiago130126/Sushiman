@@ -19,6 +19,7 @@ from .utils import set_auth_cookies, delete_cookies, toggle_user_permission
 from rest_framework.viewsets import ModelViewSet
 from .permissions import IsSuperUser
 from rest_framework.decorators import action
+from django.utils import timezone
 
 
 logger = logging.getLogger(__name__)
@@ -285,3 +286,17 @@ class UsersAdminViewSet(ModelViewSet):
         logger.warning("Permissão de is_active alterada, ID do usuário alterado: %s", user.id)
 
         return Response({'message': 'Permissão alterada com sucesso'}, status=status.HTTP_200_OK)
+
+    @action(detail=False, methods=['patch'], url_name='update-last-patch', url_path='update-last-patch')
+    def atualizar_last_seen_patch(self, request, pk=None):
+        # essa função vai atualizar o campo last_seen_patch do usuário
+        # assim ele não vai ver patch notes antigas
+
+        user = request.user
+        user.last_seen_patch = timezone.now()
+        user.save(update_fields=["last_seen_patch"])
+
+        return Response(
+            {"last_seen_patch": user.last_seen_patch},
+            status=status.HTTP_200_OK
+        )
