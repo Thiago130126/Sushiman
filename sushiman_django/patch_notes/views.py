@@ -29,3 +29,21 @@ class PatchNoteCRUDViewSet(ModelViewSet):
             return Response({'message': 'Patch note publicado com sucesso', 'data': self.get_serializer(nota).data}, status=status.HTTP_200_OK)
         except ValueError as e:
             return Response({'erro': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(detail=False, methods=['get'], url_path='last-post', url_name='last-post')
+    def last_patch_note(self, request, pk=None):
+        # essa view vai retornar o último patch marcado como publicado
+
+        user = request.user
+
+        ultimo_patch_note = PatchNote.published.filter(
+            published_at__gt=user.last_seen_patch
+        ).order_by("-published_at").first()
+
+        if ultimo_patch_note is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        serializer = self.get_serializer(ultimo_patch_note)
+
+        return Response({'data': serializer.data}, status=status.HTTP_200_OK)
+
