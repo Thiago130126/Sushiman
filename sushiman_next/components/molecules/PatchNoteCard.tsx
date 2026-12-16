@@ -14,8 +14,8 @@ interface PatchNoteCardProps{
     patchNotes: PatchNote[];
     carregando: boolean;
     erro: boolean;
-    onPublicar: (patch) => void;
-    onExcluir: (patch) => void;
+    onPublicar: (patch: PatchNote) => void;
+    onExcluir: (patch: PatchNote) => void;
     onEditar: (patch: PatchNote) => void;
 }
 
@@ -87,7 +87,7 @@ export default function PatchNoteCard({ patchNotes, carregando, erro, onPublicar
                         <PatchNoteBody>{patchNote.body}</PatchNoteBody>
 
                         <div className={acoes}>
-                            <button type="button" className={botao_editar} onClick={(patch) => onEditar(patchNote)}>
+                            <button type="button" className={botao_editar} onClick={() => onEditar(patchNote)}>
                                 <Pencil size={16} aria-hidden="true" />
                                 Editar
                             </button>
@@ -99,7 +99,7 @@ export default function PatchNoteCard({ patchNotes, carregando, erro, onPublicar
                                 </button>
                             )}
 
-                            <button type="button" className={botao_excluir} onClick={(patch) => onExcluir(patchNote)}>
+                            <button type="button" className={botao_excluir} onClick={() => onExcluir(patchNote)}>
                                 <Trash2 size={16} aria-hidden="true" />
                                 Excluir
                             </button>
