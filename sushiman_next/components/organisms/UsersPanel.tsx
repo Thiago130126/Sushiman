@@ -105,7 +105,7 @@ export default function UserPanel(){
     return(
         <section className={painel}>
             <div className={barra_titulo}>
-                <h2 className={titulo}>Usuários</h2>
+                <h2 className={titulo}>Usuários {usuarios.length}</h2>
             </div>
 
             <div className={tabela_wrapper}>

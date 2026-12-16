@@ -36,7 +36,7 @@ export default function IngredientePanel(){
     return(
         <section className={painel}>
             <div className={barra_titulo}>
-                <h2 className={titulo}>Ingredientes</h2>
+                <h2 className={titulo}>Ingredientes {ingredientes.length}</h2>
                 <button className={botao} onClick={() => {setIngredienteSelecionado(null); setModoModal("form")}}>
                     Adicionar
                 </button>
