@@ -244,5 +244,79 @@ class PatchNotesViewsTestCase(APITestCase):
         self.assertEqual(response2.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertNotEqual(patch.published_at, None)
 
+    def test_last_patch_note_success(self):
+        # 16/12/2026
+        # bom, esse teste é para a view test_last_patch_note
+        # preciso verificar se ela funciona
+        # preciso checar as permissões
+        # e preciso checar o resultado se não houver nenhum patch note
+
+        client = self.authenticate(login_admin)
+        csrf_token = self.csrf_token_request()
+
+        payload = {
+            'title': 'Teste Post',
+            'body': 'Criar um patch note pela view',
+            'version':'1.2.1',
+            'show_modal':'True',
+        }
+
+        response_patch = client.post(
+            reverse("patch_notes:admin-patch-list"),
+            data=payload,
+            format='json',
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        publicar = client.post(
+            reverse("patch_notes:admin-patch-publicar", kwargs={'pk': response_patch.data['id']}),
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        self.assertEqual(publicar.status_code, status.HTTP_200_OK)
+
+        self.assertEqual(response_patch.status_code, status.HTTP_201_CREATED)
+
+        latest_patch_note = client.get(
+            reverse("patch_notes:admin-patch-last-post")
+        )
+
+        self.assertEqual(latest_patch_note.status_code, status.HTTP_200_OK)
+
+        # funcionou, a view retornou o patch note
+
+    def test_last_patch_note_status_204(self):
+        # 16/12/2026
+        # agora estou verificando se a view vai retornar 204 caso não haja patch note
+
+        client = self.authenticate(login_admin)
 
 
+        latest_patch_note = client.get(
+            reverse("patch_notes:admin-patch-last-post")
+        )
+
+        self.assertEqual(latest_patch_note.status_code, status.HTTP_204_NO_CONTENT)
+
+    def test_last_patch_note_usuario_comum(self):
+        # 16/12/2026 ainda
+        # vou verificar se a view impede acesso à usuários que não sejam admins
+
+        client = self.authenticate(login_user)
+
+        latest_patch_note = client.get(
+            reverse("patch_notes:admin-patch-last-post")
+        )
+
+        self.assertEqual(latest_patch_note.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_last_patch_note_usuario_anonimo(self):
+        # 16/12/2026 ainda
+        # vou verificar se a view impede acesso à usuários que não sejam admins
+        # dessa vez é mais específico para usuários que não estão logados
+
+        latest_patch_note = self.client.get(
+            reverse("patch_notes:admin-patch-last-post")
+        )
+
+        self.assertEqual(latest_patch_note.status_code, status.HTTP_401_UNAUTHORIZED)
