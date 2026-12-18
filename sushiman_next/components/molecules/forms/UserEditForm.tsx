@@ -5,6 +5,7 @@ import { User } from "@/types/user";
 import { CircleCheck, CircleX, ShieldCheck, ShieldOff, Zap, ZapOff } from "lucide-react";
 import ButtonSalvar from "@/components/atoms/ButtonSalvar";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 interface UserEditFormProps {
     onAtualizado: () => void;
@@ -57,6 +58,7 @@ export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleSta
         if(ok){
             onToggleStatus();
             setSuperUser((v) => !v);
+            toast.success("Permissão alterada com sucesso");
         }
     }
 

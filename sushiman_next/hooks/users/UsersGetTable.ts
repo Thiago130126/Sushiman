@@ -20,7 +20,7 @@ export default function GetUsers(){
 
                 const response = await api.get("accounts/account/");
 
-                if(handleAuthResponse(response, router)) return;
+                if(await handleAuthResponse(response, router)) return;
                 if(!response.ok){
                     throw new Error(`Falha na requisição: ${response.status}`);
                 }

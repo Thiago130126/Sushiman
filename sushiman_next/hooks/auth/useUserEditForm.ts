@@ -37,7 +37,7 @@ export async function toggleStatus({ userId, router, rota, status }: toggleStatu
     try{
         const response = await api.patch(`accounts/account/${userId}/change-${rota}/`);
 
-        if(handleAuthResponse(response, router)) return false;
+        if(await handleAuthResponse(response, router, "acao")) return false;
         if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
 
         return true;
@@ -63,7 +63,7 @@ export async function PatchUserForm({ usuario, router }: PatchUserFormProps){
             }
         );
 
-        if(handleAuthResponse(response, router)) return false;
+        if(await handleAuthResponse(response, router, "acao")) return false;
         if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
 
         if(response.ok){

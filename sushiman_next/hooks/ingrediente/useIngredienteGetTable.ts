@@ -19,7 +19,7 @@ export function useIngredienteGetTable(){
             try{
                 const response = await api.get("inventory/ingredientes/");
 
-                if (handleAuthResponse(response, router)) return;
+                if (await handleAuthResponse(response, router)) return;
                 if(!response.ok){
                     throw new Error(`Falha na requisição: ${response.status}`);
                 }

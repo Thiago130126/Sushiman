@@ -66,6 +66,8 @@ INSTALLED_APPS = [
     'products.apps.ProductsConfig',
     'orders.apps.OrdersConfig',
     'patch_notes.apps.PatchNotesConfig',
+
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 CORS_ALLOWED_ORIGINS = lista_config('ORIGINS')
