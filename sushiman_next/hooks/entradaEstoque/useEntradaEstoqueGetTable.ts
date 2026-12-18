@@ -5,7 +5,7 @@ import type { EntradaEstoque } from "@/types/entradaEstoque";
 import { api } from "@/utils/api-client";
 import handleAuthResponse from "@/utils/handleAuthResponse";
 
-export function useEntradaEstoqueGetTable() {
+export function useEntradaEstoqueGetTable(versaoInventario: number) {
   const router = useRouter();
   const [entradas, setEntradas] = useState<EntradaEstoque[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -22,7 +22,7 @@ export function useEntradaEstoqueGetTable() {
       try {
         const response = await api.get("inventory/entradas/");
 
-        if (handleAuthResponse(response, router)) return;
+        if (await handleAuthResponse(response, router)) return;
 
         if (!response.ok) {
           throw new Error(`Falha ao carregar entradas: ${response.status}`);
@@ -58,7 +58,7 @@ export function useEntradaEstoqueGetTable() {
     return () => {
       ativo = false;
     };
-  }, [router, versao]);
+  }, [router, versao, versaoInventario]);
 
   return { entradas, carregando, erro, setVersao };
 }

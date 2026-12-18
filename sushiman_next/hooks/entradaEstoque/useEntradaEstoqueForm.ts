@@ -31,7 +31,7 @@ export function useEntradaEstoqueForm({ entradaInicial }: Props) {
     entradaInicial ? String(entradaInicial.ingrediente) : ""
   );
   const [quantidade, setQuantidade] = useState(
-    entradaInicial?.quantidade ?? ""
+    entradaInicial ? String(Number(entradaInicial.quantidade)) : ""
   );
   const [preco, setPreco] = useState(entradaInicial?.preco ?? "");
   const [validade, setValidade] = useState(entradaInicial?.validade ?? "");
@@ -66,7 +66,7 @@ export function useEntradaEstoqueForm({ entradaInicial }: Props) {
             body: JSON.stringify(dados),
           });
 
-      if (handleAuthResponse(response, router)) return false;
+      if (await handleAuthResponse(response, router)) return false;
 
       if (!response.ok) {
         const resposta = await response.json().catch(() => null);

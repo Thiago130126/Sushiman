@@ -18,20 +18,21 @@ export default function TableEntradaEstoque({
   onEditar,
   onExcluir,
 }: Props) {
-  const tabela = "w-full min-w-[700px] text-left text-sm sm:text-base";
+  const tabela = "w-full min-w-[480px] text-left text-sm sm:text-base";
   const cabecalho = "bg-salmao/10 text-salmao uppercase text-xs tracking-wider";
   const th = "px-4 py-3 font-semibold";
-  const linha = "border-t border-salmao/10 hover:bg-salmao/5";
+  const linha = "border-t border-salmao/10 transition-colors duration-150 hover:bg-salmao/5";
   const td = "px-4 py-3 text-branco-fontes";
-  const vazio = "px-4 py-10 text-center text-branco-fontes/50";
-  const acao = "rounded p-2 hover:bg-salmao/10";
-
+  const tdId = "px-4 py-3 text-branco-fontes/50 font-mono w-16";
+  const badge = "inline-block rounded-full bg-branco-precos/10 px-2.5 py-0.5 text-xs text-branco-precos";
+  const vazio = "px-4 py-10 text-center text-branco-fontes/50 italic";
+  const action = "hover:bg-salmao/10 hover:cursor-pointer"
   let conteudo;
 
   if (erro) {
     conteudo = (
       <tr>
-        <td colSpan={6} className={vazio}>
+        <td colSpan={8} className={vazio}>
           <FalhaRequisicao />
         </td>
       </tr>
@@ -39,7 +40,7 @@ export default function TableEntradaEstoque({
   } else if (carregando) {
     conteudo = (
       <tr>
-        <td colSpan={6}>
+        <td colSpan={8}>
           <LoaderSection />
         </td>
       </tr>
@@ -47,7 +48,7 @@ export default function TableEntradaEstoque({
   } else if (entradas.length === 0) {
     conteudo = (
       <tr>
-        <td colSpan={6} className={vazio}>
+        <td colSpan={8} className={vazio}>
           Ainda não há entradas cadastradas.
         </td>
       </tr>
@@ -55,11 +56,13 @@ export default function TableEntradaEstoque({
   } else {
     conteudo = entradas.map((entrada) => (
       <tr key={entrada.id} className={linha}>
-        <td className={td}>{entrada.id}</td>
+        <td className={tdId}>{entrada.id}</td>
         <td className={td}>{entrada.ingrediente_nome}</td>
-        <td className={td}>{entrada.quantidade}</td>
-        <td className={td}>{entrada.unidade_medida}</td>
-        <td className={td}>R$ {entrada.preco}</td>
+        <td className={td}>{Number(entrada.quantidade).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</td>
+        <td className={td}>
+          <span className={badge}>{entrada.unidade_medida}</span>
+        </td>
+        <td className={td}>{Number(entrada.preco).toLocaleString("pt-BR", {style: "currency", currency:"BRL"})}</td>
         <td className={td}>
           {entrada.validade
             ? entrada.validade.split("-").reverse().join("/")
@@ -68,16 +71,17 @@ export default function TableEntradaEstoque({
         <td className={td}>
           <button
             type="button"
-            className={acao}
+            className={action}
             aria-label={`Editar entrada ${entrada.id}`}
             onClick={() => onEditar(entrada)}
           >
             <SquarePen size={18} />
           </button>
-
+        </td>
+        <td className={td}>
           <button
             type="button"
-            className={acao}
+            className={action}
             aria-label={`Excluir entrada ${entrada.id}`}
             onClick={() => onExcluir(entrada)}
           >
@@ -98,11 +102,14 @@ export default function TableEntradaEstoque({
           <th className={th}>Unidade de medida</th>
           <th className={th}>Preço</th>
           <th className={th}>Validade</th>
-          <th className={th}>Ações</th>
+          <th className={th}>Editar</th>
+          <th className={th}>Excluir</th>
         </tr>
       </thead>
 
-      <tbody>{conteudo}</tbody>
+      <tbody>
+        {conteudo}
+      </tbody>
     </table>
   );
 }

@@ -3,6 +3,9 @@ from accounts.authentication import CookieJWTAuthentication
 from rest_framework.permissions import IsAdminUser
 from . import models
 from . import serializers
+from django.db.models import ProtectedError
+from rest_framework import status
+from rest_framework.response import Response
 
 # Create your views here.
 
@@ -12,6 +15,15 @@ class IngredienteCRUDView(ModelViewSet):
     permission_classes = [IsAdminUser]
     queryset = models.Ingrediente.objects.all()
     serializer_class = serializers.IngredienteSerializer
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {"erro": "Não é possível excluir este ingrediente porque ele possui entradas de estoque registradas."},
+                status=status.HTTP_409_CONFLICT
+            )
 
 class EntradaEstoqueCRUDView(ModelViewSet):
     authentication_classes = [CookieJWTAuthentication]

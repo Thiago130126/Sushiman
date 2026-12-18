@@ -1,4 +1,5 @@
 import { api } from "@/utils/api-client";
+import extrairMensagem from "@/utils/extrairMensagem";
 import handleAuthResponse from "@/utils/handleAuthResponse";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -17,12 +18,17 @@ export default async function DeleteIngrediente({id, router}: useDeleteIngredien
         )
 
         if(await handleAuthResponse(response, router, "acao")) return;
-        if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
+        if(!response.ok){
+            const dados = await response.json().catch(() => null);
+            toast.error(extrairMensagem(dados) ?? "Falha ao excluir o ingrediente");
+            return false;
+        } 
 
         return true;
 
     }catch(e: unknown){
         toast.error("Falha na requisição", {id: "Falha-requisicao"});
-        throw new Error(`Falha na requisição: ${e}`);
+        console.log("Falha ao excluir ingrediente: ", e);
+        return false;   
     }
 }

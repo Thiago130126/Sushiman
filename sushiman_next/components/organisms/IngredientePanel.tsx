@@ -8,8 +8,13 @@ import IngredienteForm from "../molecules/forms/IngredienteForm";
 import { Ingrediente } from "@/types/ingrediente";
 import ConfirmarExclusao from "../molecules/ConfirmarExclusao";
 
-export default function IngredientePanel(){
-    const { ingredientes, erro, carregando, setVersao } = useIngredienteGetTable();
+interface IngredientePanelProps{
+    versaoInventario: number;
+    onMudou: () => void;
+}
+
+export default function IngredientePanel({ versaoInventario, onMudou }: IngredientePanelProps){
+    const { ingredientes, erro, carregando, setVersao } = useIngredienteGetTable(versaoInventario=versaoInventario);
     const [modoModal, setModoModal] = useState<"form" | "excluir" | null>(null);
     const [ingredienteSelecionado, setIngredienteSelecionado] = useState<Ingrediente | null>(null);
 
@@ -24,12 +29,12 @@ export default function IngredientePanel(){
         conteudoModal = (
             <IngredienteForm ingredienteInicial={ingredienteSelecionado as Ingrediente}
                 key={ingredienteSelecionado?.id ?? "novo"}
-                onCriado={() => {setModoModal(null); setVersao(v => v + 1)}}
+                onCriado={() => {setModoModal(null); setVersao(v => v + 1); onMudou()}}
             />
         );
     }else if(modoModal === "excluir"){
         conteudoModal = (
-            <ConfirmarExclusao ingrediente={ingredienteSelecionado as Ingrediente} onExcluido={() => {setModoModal(null); setVersao(v => v + 1)}}/>
+            <ConfirmarExclusao ingrediente={ingredienteSelecionado as Ingrediente} onExcluido={() => {setModoModal(null); setVersao(v => v + 1); onMudou()}}/>
         );
     }
 

@@ -10,8 +10,15 @@ import DeleteEntradaEstoque from "@/hooks/entradaEstoque/useEntradaEstoqueDelete
 import EntradaEstoqueForm from "@/components/molecules/forms/EntradaEstoqueForm";
 import TableEntradaEstoque from "@/components/molecules/table/TableEntradaEstoque";
 import ModalMoldura from "@/components/molecules/ModalMoldura";
+import ConfirmarAlteracoes from "../molecules/ConfirmarAlteracoes";
+import { toast } from "sonner";
 
-export default function EntradaEstoquePanel() {
+interface EntradaEstoquePanelProps{
+  versaoInventario: number;
+  onMudou: () => void;
+}
+
+export default function EntradaEstoquePanel({ versaoInventario, onMudou }: EntradaEstoquePanelProps) {
   const router = useRouter();
 
   const {
@@ -19,35 +26,30 @@ export default function EntradaEstoquePanel() {
     carregando,
     erro,
     setVersao,
-  } = useEntradaEstoqueGetTable();
+  } = useEntradaEstoqueGetTable(versaoInventario);
 
   const {
     ingredientes,
     carregando: carregandoIngredientes,
-    setVersao:atualizarIngredientes,
-  } = useIngredienteGetTable();
+    setVersao: atualizarIngredientes,
+  } = useIngredienteGetTable(versaoInventario);
 
-  const [modalAberto, setModalAberto] = useState(false);
+  const [modoModal, setModoModal] = useState<"form" | "excluir" | null>(null);
   const [entradaSelecionada, setEntradaSelecionada] =
     useState<EntradaEstoque | null>(null);
 
-  function novaEntrada() {
+  const novaEntrada = () => {
     atualizarIngredientes((versao) => versao + 1);
     setEntradaSelecionada(null);
-    setModalAberto(true);
+    setModoModal("form");
   }
 
   function editarEntrada(entrada: EntradaEstoque) {
     setEntradaSelecionada(entrada);
-    setModalAberto(true);
+    setModoModal("form");
   }
 
   async function excluirEntrada(entrada: EntradaEstoque) {
-    const confirmar = window.confirm(
-      `Deseja excluir a entrada de ${entrada.ingrediente_nome}?`
-    );
-
-    if (!confirmar) return;
 
     const excluida = await DeleteEntradaEstoque({
       id: entrada.id,
@@ -56,13 +58,16 @@ export default function EntradaEstoquePanel() {
 
     if (excluida) {
       setVersao((valor) => valor + 1);
+      onMudou();
+      setModoModal(null);
     }
   }
 
   function entradaSalva() {
-    setModalAberto(false);
+    setModoModal(null);
     setEntradaSelecionada(null);
     setVersao((valor) => valor + 1);
+    onMudou();
   }
 
   const painel =
@@ -71,18 +76,36 @@ export default function EntradaEstoquePanel() {
     "flex flex-wrap items-center justify-between gap-3 border-b border-salmao/20 px-4 py-4 sm:px-6";
   const botao =
     "rounded-md bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal hover:brightness-110 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  
+  let conteudoModal;
+  
+  if(modoModal === "form"){
+    conteudoModal = (
+      <EntradaEstoqueForm
+        key={entradaSelecionada?.id ?? "nova"}
+        entradaInicial={entradaSelecionada}
+        ingredientes={ingredientes as Ingrediente[]}
+        onSalvo={entradaSalva}
+      />
+    );
+  }else if (modoModal === "excluir"){
+    conteudoModal = (
+      <ConfirmarAlteracoes onCancelar={() => setModoModal(null)} is_exclusao={true} onConfirmar={() => {if (entradaSelecionada) excluirEntrada(entradaSelecionada)}}>
+        Tem certeza que deseja excluir essa entrada de estoque?
+      </ConfirmarAlteracoes>
+    )
+  }
 
   return (
     <section className={painel}>
       <div className={barraTitulo}>
         <h2 className="text-lg font-semibold sm:text-xl">
-          Entradas de estoque
+          Entradas de estoque {entradas.length}
         </h2>
 
         <button
           type="button"
-          className={botao}onClick={() => {setIngredienteSelecionado(null); setModoModal("form")}}
-          onClick={novaEntrada}
+          className={botao} onClick={() => {setModoModal("form"); novaEntrada()}}
           disabled={carregandoIngredientes || ingredientes.length === 0}
         >
           Adicionar
@@ -90,7 +113,7 @@ export default function EntradaEstoquePanel() {
       </div>
 
       {!carregandoIngredientes && ingredientes.length === 0 && (
-        <p className="px-4 py-3 text-amber-300">
+        <p className="px-4 py-3 text-branco-fontes/50">
           Cadastre um ingrediente antes de registrar uma entrada.
         </p>
       )}
@@ -101,20 +124,15 @@ export default function EntradaEstoquePanel() {
           erro={erro !== null}
           carregando={carregando}
           onEditar={editarEntrada}
-          onExcluir={excluirEntrada}
+          onExcluir={(entrada) => {setModoModal("excluir"); setEntradaSelecionada(entrada)}}
         />
       </div>
 
       <ModalMoldura
-        aberto={modalAberto}
-        onFechar={() => setModalAberto(false)}
+        aberto={modoModal !== null}
+        onFechar={() => setModoModal(null)}
       >
-        <EntradaEstoqueForm
-          key={entradaSelecionada?.id ?? "nova"}
-          entradaInicial={entradaSelecionada}
-          ingredientes={ingredientes as Ingrediente[]}
-          onSalvo={entradaSalva}
-        />
+        {conteudoModal}
       </ModalMoldura>
     </section>
   );
