@@ -5,7 +5,7 @@ import { Ingrediente } from "@/types/ingrediente";
 import { toast } from "sonner";
 import handleAuthResponse from "@/utils/handleAuthResponse";
 
-export function useIngredienteGetTable(){
+export function useIngredienteGetTable(versaoInventario: number){
     const router = useRouter();
     const [ingredientes, setIngrediente] = useState<Ingrediente[]>([]);
     const [carregando, setCarregando] = useState(true);
@@ -40,7 +40,7 @@ export function useIngredienteGetTable(){
             }
         }
         GetIngredientes();
-    }, [versao]);
+    }, [versao, versaoInventario]);
 
     return { ingredientes, carregando, erro, setVersao }
 }

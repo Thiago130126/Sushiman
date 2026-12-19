@@ -14,10 +14,10 @@ export default function Home(){
       </h2>
 
       <p>
-        <Link href={'/login/'}>Fazer Login</Link>
+        <Link href={'/login/'} className="text-salmao">Fazer Login</Link>
       </p>
       <p>
-        <Link href={'/cadastro/'}>Criar Conta</Link>
+        <Link href={'/cadastro/'} className="text-salmao">Criar Conta</Link>
       </p>
 
       <Produtos/>
