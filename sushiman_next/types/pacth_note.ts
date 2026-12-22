@@ -2,7 +2,7 @@ export type PatchNote = {
     id: number, 
     title: string, 
     body: string, 
-    published_at: string, 
+    published_at: string | null, 
     show_modal: boolean, 
     version: string, 
     status: "DF" | "PB", 
