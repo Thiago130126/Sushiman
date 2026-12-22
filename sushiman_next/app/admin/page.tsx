@@ -84,7 +84,7 @@ export default function AdminHomePage(){
                 </div>
 
                 <span className={data}>
-                    Publicado em <DateText data={patchNote.published_at} />
+                    Publicado em <DateText data={patchNote.published_at as string} />
                 </span>
 
                 <div className={corpo}>
