@@ -40,7 +40,7 @@ export default function GetUsers(){
             }
         }
         GetUsuarios();
-    }, [versao]);
+    }, [versao, router]);
 
     return { usuarios, carregando, erro, setVersao };
 }

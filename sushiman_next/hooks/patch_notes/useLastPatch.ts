@@ -38,10 +38,11 @@ export default function useLastPatch(){
                 toast.error("Falha interna ao carregar o último patch note", {
                     id: "falha-last-patch"
                 });
+                console.error(e);
             }
         }
         GetLastPatch();
-    }, [versao]);
+    }, [versao, router]);
 
     const recarregar = () => setVersao((v) => v + 1);
 
@@ -64,6 +65,7 @@ export async function ConfirmSeenPatch(router: AppRouter){
         return true;
     }catch(e: unknown){
         console.log("Falha na requisição para atualizar o last_seen_patch do usuário");
+        console.error(e);
         return false;
     }
 }
