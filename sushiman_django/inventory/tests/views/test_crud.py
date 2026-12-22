@@ -3,7 +3,7 @@ import faker
 from rest_framework import status
 from django.urls import reverse
 from django.contrib.auth import get_user_model
-from ...models import Ingrediente
+from ...models import Ingrediente, EntradaEstoque
 
 User = get_user_model()
 fake_data = faker.Faker()
@@ -44,6 +44,17 @@ class CRUDViewsTestCase(APITestCase):
         self.arroz = Ingrediente.objects.create(
             nome='Arroz Japonês',
             unidade_medida='kg'
+        )
+
+        self.tare = Ingrediente.objects.create(
+            nome='Tare',
+            unidade_medida='l'
+        )
+
+        self.tare_entrada = EntradaEstoque.objects.create(
+            ingrediente=self.tare,
+            quantidade="2",
+            preco="37.80",
         )
 
         self.atum = Ingrediente.objects.create(
@@ -205,3 +216,17 @@ class CRUDViewsTestCase(APITestCase):
         self.assertIn("id", data)
         self.assertIn("Sushi Atum", data['nome'])
         self.assertIn("Atum", data["itens"][1]["ingrediente_nome"])
+
+    def test_deletar_ingrediente_com_entrada_estoque(self):
+        # vou checar se a API retorna 409 ao tentar deletar um ingrediente
+        # que está relacionado a uma entrada
+
+        client = self.authenticate(dados_login_admin)
+        csrf_token = self.csrf_token_request()
+
+        response = client.delete(
+            reverse("inventory:ingredientes-detail", kwargs={'pk': self.tare.id}),
+            HTTP_X_CSRFTOKEN=csrf_token
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)

@@ -1,29 +1,32 @@
 "use client";
 
 import HeaderAdmin from "@/components/organisms/HeaderAdmin";
-import { api } from "@/utils/api-client";
-import { useEffect, useState } from "react";
-import { User } from "@/types/user";
+import useAdminLayout from "@/hooks/auth/useAdminLayout";
+import LoadingPage from "@/components/pages/Loading";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-    const [user, setUser] = useState<User | null>(null);
-    const [http, setHttp] = useState(0);
+    const { user, carregando, erro, naoAutorizado } = useAdminLayout();
+    const router = useRouter();
 
     useEffect(() => {
-        const getUser = async () => {
-            const request = await api.get("accounts/profile/me/");
-            const user = await request.json();
-            setUser(user);
-            setHttp(request.status);
-
+        if (naoAutorizado) {
+            router.push("/");
         }
-        getUser();
-    }, []);
+    }, [naoAutorizado, router]);
 
-    return(
+    return (
         <div>
-            <HeaderAdmin/>
+            <HeaderAdmin />
+
             {children}
+
+            {carregando && (
+                <div className="fixed inset-0 z-60">
+                    <LoadingPage/>
+                </div>
+            )}
         </div>
     );
 }
