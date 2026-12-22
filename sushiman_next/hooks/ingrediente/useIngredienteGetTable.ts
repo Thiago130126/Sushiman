@@ -40,7 +40,7 @@ export function useIngredienteGetTable(versaoInventario: number){
             }
         }
         GetIngredientes();
-    }, [versao, versaoInventario]);
+    }, [versao, versaoInventario, router]);
 
     return { ingredientes, carregando, erro, setVersao }
 }

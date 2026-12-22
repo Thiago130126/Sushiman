@@ -41,7 +41,7 @@ export function usePatchNotes(){
 
         } 
         GetPatchNotes();
-    }, [versao]);
+    }, [versao, router]);
 
     return{
         patchNotes, 

@@ -16,7 +16,7 @@ export function usePatchNoteForm({ patchInicial }: usePatchNoteFormProps) {
     const [showModal, setShowModal] = useState(patchInicial?.show_modal ?? true);
     const [version, setVersion] = useState(patchInicial?.version ?? "");
     const [erros, setErros] = useState<Record<string, string[]>>({});
-    const [publishedAt, setPublishedAt] = useState(patchInicial?.published_at?.slice(0, 10) ?? "");
+    const [publishedAt, setPublishedAt] = useState<string>(patchInicial?.published_at?.slice(0, 10) ?? "");
 
     return{
         title, setTitle,

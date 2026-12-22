@@ -13,6 +13,12 @@ body{
     --color-preto-principal: #070607;
     --color-preto-secundario: #0A090A;
     --color-nori: #1C2A1E;
+    --animate-brilho: brilho 2.5s ease-in-out infinite;
+
+    @keyframes brilho {
+        0%, 100% { box-shadow: 0 0 4px 0 rgb(248 113 65 / 0.25); }
+        10%      { box-shadow: 0 0 12px 2px rgb(248 113 65 / 0.55); }
+    }
 }
 
 @theme inline {
