@@ -21,7 +21,7 @@ class IngredienteCRUDView(ModelViewSet):
             return super().destroy(request, *args, **kwargs)
         except ProtectedError:
             return Response(
-                {"erro": "Não é possível excluir este ingrediente porque ele possui entradas de estoque registradas."},
+                {"erro": "Não é possível excluir este ingrediente porque ele está registrado ou em entradas, perdas ou em receitas."},
                 status=status.HTTP_409_CONFLICT
             )
 

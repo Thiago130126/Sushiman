@@ -41,6 +41,9 @@ class CustomUser(AbstractUser):
 
     objects = CustomUserManager()
 
+    class Meta:
+        ordering = ["date_joined", "pk"]
+
     def __str__(self):
         return self.email
 

@@ -43,7 +43,7 @@ export default function PatchNoteForm({ onCriado, patchInicial }: PatchNoteFormP
             "body": body,
             "show_modal": showModal,
             "version": version,
-            "published_at": publishedAt
+            "published_at": publishedAt === "" ? null : publishedAt
         }
 
         setErros({});

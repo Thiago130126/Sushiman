@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useState } from "react";
 import { User, UserUpdate } from "@/types/user";
 import { api } from "@/utils/api-client";
+import extrairMensagem from "@/utils/extrairMensagem";
 
 type AppRouter = ReturnType<typeof useRouter>
 
@@ -64,7 +65,10 @@ export async function PatchUserForm({ usuario, router }: PatchUserFormProps){
         );
 
         if(await handleAuthResponse(response, router, "acao")) return false;
-        if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
+        if(!response.ok){
+            const request_data = await response.json().catch(() => null);
+            toast.error(extrairMensagem(request_data) ?? "Falha ao atualizar usuário");
+        } 
 
         if(response.ok){
             toast.success("Usuario atualizado com sucesso", {id: "update-success"});
