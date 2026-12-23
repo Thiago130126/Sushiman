@@ -3,8 +3,12 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 import logging
 from rest_framework import status
+from django.conf import settings
 
 logger = logging.getLogger(__name__)
+
+lifetime_access = settings.SIMPLE_JWT["ACCESS_TOKEN_LIFETIME"]
+lifetime_refresh = settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"]
 
 def set_auth_cookies(response, user):
     refresh_token = RefreshToken.for_user(user)
@@ -12,14 +16,21 @@ def set_auth_cookies(response, user):
     cookie_secure = config('COOKIE_SECURE', default=False, cast=bool)
 
     cookies = {
-        'access_token': access_token,
-        'refresh_token': str(refresh_token)
+        'access_token': {
+            'value': access_token,
+            'lifetime': lifetime_access.total_seconds()
+        },
+        'refresh_token': {
+            'value': str(refresh_token),
+            'lifetime': lifetime_refresh.total_seconds()
+        } 
     }
 
-    for cookie, token in cookies.items():
+    for nome, dados in cookies.items():
         response.set_cookie(
-            key=cookie,
-            value=token,
+            key=nome,
+            value=dados['value'],
+            max_age=dados['lifetime'],
             httponly=True,
             secure=cookie_secure,
             samesite='Lax'

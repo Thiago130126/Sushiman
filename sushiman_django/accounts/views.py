@@ -45,27 +45,9 @@ class RefreshView(APIView):
             token = RefreshToken(refresh_token)
             user_id = token['user_id']
             user = get_object_or_404(User, id=user_id)
-            new_refresh_token = RefreshToken.for_user(user)
-            new_access_token = str(new_refresh_token.access_token)
-            token.blacklist()
-
             response = Response({'message': 'Access token, renovado com sucesso'})
 
-            response.set_cookie(
-                key='access_token',
-                value=new_access_token,
-                httponly=True,
-                secure=config('COOKIE_SECURE', default=False, cast=bool), # Trocar para True em produção
-                samesite='Lax'
-            )
-
-            response.set_cookie(
-                key='refresh_token',
-                value=new_refresh_token,
-                httponly=True,
-                secure=config('COOKIE_SECURE', default=False, cast=bool), # Trocar para True em produção
-                samesite='Lax'
-            )
+            response = set_auth_cookies(response, user)
 
             logger.info('Renovação dos tokens de acesso realizada com sucesso para user_id=%s', user_id)
             return response
