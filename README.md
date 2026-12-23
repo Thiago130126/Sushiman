@@ -33,6 +33,14 @@ e finalizar com um:
 
 * git push -u origin 'nome-da-branch'
 
+Comando para verificar todas as branchs para serem apagadas:
+* git for-each-ref --format="%(refname:short)" refs/heads/ | Where-Object { $_ -ne "main" }
+
+Comando para apagar todas as branchs que foram listadas com o comando de cima:
+* git for-each-ref --format="%(refname:short)" refs/heads/ | Where-Object { $_ -ne "main" } | ForEach-Object { git branch -D $_ }
+
+Com esses comandos, a branch main não será apagada.
+
 
 ## Configuração
 
