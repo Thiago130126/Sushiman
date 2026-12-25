@@ -57,7 +57,7 @@ export async function PatchNotePOSTForm({ patch, router, patchInicial }: PatchNo
             );
         }
 
-        if(await handleAuthResponse(response, router)) return;
+        if(await handleAuthResponse(response, router, "acao")) return;
         if (!response.ok){
             const request_data = await response.json().catch(() => null);
             toast.error(extrairMensagem(request_data));

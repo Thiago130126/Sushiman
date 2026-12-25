@@ -15,7 +15,7 @@ export default async function DeleteEntradaEstoque({
   try {
     const response = await api.delete(`inventory/entradas/${id}/`);
 
-    if (await handleAuthResponse(response, router)) return false;
+    if (await handleAuthResponse(response, router, "acao")) return false;
 
     if (!response.ok) {
       throw new Error(`Falha ao excluir a entrada: ${response.status}`);

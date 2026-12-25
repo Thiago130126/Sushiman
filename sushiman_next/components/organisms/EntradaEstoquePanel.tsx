@@ -8,10 +8,17 @@ import { useEntradaEstoqueGetTable } from "@/hooks/entradaEstoque/useEntradaEsto
 import { useIngredienteGetTable } from "@/hooks/ingrediente/useIngredienteGetTable";
 import DeleteEntradaEstoque from "@/hooks/entradaEstoque/useEntradaEstoqueDelete";
 import EntradaEstoqueForm from "@/components/molecules/forms/EntradaEstoqueForm";
-import TableEntradaEstoque from "@/components/molecules/table/TableEntradaEstoque";
 import ModalMoldura from "@/components/molecules/ModalMoldura";
 import ConfirmarAlteracoes from "../molecules/ConfirmarAlteracoes";
-import { toast } from "sonner";
+import { Coluna } from "@/types/tables";
+import UnidadeMedida from "../atoms/GenericTable/UnidadeMedida";
+import GenericTable from "../molecules/table/GenericTable";
+import { tdId, tdButton } from "@/styles/tabela";
+import { formatarPreco, formatarData, formatarQuantidade } from "@/utils/formatar";
+import EditarButton from "../atoms/GenericTable/EditarButton";
+import ExcluirButton from "../atoms/GenericTable/ExcluirButton";
+import { marcacao } from "@/styles/tabela";
+
 
 interface EntradaEstoquePanelProps{
   versaoInventario: number;
@@ -49,6 +56,11 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
     setModoModal("form");
   }
 
+  function excluirEntradaClick(entrada: EntradaEstoque){
+    setEntradaSelecionada(entrada);
+    setModoModal("excluir");
+  }
+
   async function excluirEntrada(entrada: EntradaEstoque) {
 
     const excluida = await DeleteEntradaEstoque({
@@ -70,13 +82,10 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
     onMudou();
   }
 
-  const painel =
-    "rounded-lg border border-salmao/20 bg-preto-principal shadow-lg shadow-black/40";
-  const barraTitulo =
-    "flex flex-wrap items-center justify-between gap-3 border-b border-salmao/20 px-4 py-4 sm:px-6";
-  const botao =
-    "rounded-md bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal hover:brightness-110 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
-  
+  const painel = "rounded-lg border border-salmao/20 bg-preto-principal shadow-lg shadow-black/40";
+  const barraTitulo = "flex flex-wrap items-center justify-between gap-3 border-b border-salmao/20 px-4 py-4 sm:px-6";
+  const botao = "rounded-md bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal hover:brightness-110 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+
   let conteudoModal;
   
   if(modoModal === "form"){
@@ -88,13 +97,27 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
         onSalvo={entradaSalva}
       />
     );
-  }else if (modoModal === "excluir"){
+  }else if (modoModal === "excluir" && entradaSelecionada){
     conteudoModal = (
       <ConfirmarAlteracoes onCancelar={() => setModoModal(null)} is_exclusao={true} onConfirmar={() => {if (entradaSelecionada) excluirEntrada(entradaSelecionada)}}>
-        Tem certeza que deseja excluir essa entrada de estoque?
+        <h2>
+          Tem certeza que deseja excluir essa entrada de estoque? ID: <span className={marcacao}>{entradaSelecionada.id}</span>
+        </h2>
       </ConfirmarAlteracoes>
     )
   }
+
+  const colunas: Coluna<EntradaEstoque>[] = [
+    { titulo: "ID", valor: (e) => e.id, className: tdId },
+    { titulo: "Ingrediente", valor: (e) => e.ingrediente_nome },
+    { titulo: "Quantidade", valor: (e) => formatarQuantidade(e.quantidade) },
+    { titulo: "Unidade de Medida", valor: (e) => <UnidadeMedida valor={e.unidade_medida}/> },
+    { titulo: "Preço", valor: (e) => formatarPreco(e.preco) },
+    { titulo: "Validade", valor: (e) =>  e.validade ? formatarData(e.validade) : "Sem validade"},
+    { titulo: "Editar", valor: (e) => <EditarButton onClick={() => editarEntrada(e)}/>, className:tdButton },
+    { titulo: "Excluir", valor: (e) => <ExcluirButton onClick={() => excluirEntradaClick(e)}/>, className:tdButton }
+  ];
+
 
   return (
     <section className={painel}>
@@ -119,12 +142,12 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
       )}
 
       <div className="overflow-x-auto">
-        <TableEntradaEstoque
-          entradas={entradas}
-          erro={erro !== null}
-          carregando={carregando}
-          onEditar={editarEntrada}
-          onExcluir={(entrada) => {setModoModal("excluir"); setEntradaSelecionada(entrada)}}
+        <GenericTable
+        colunas={colunas}
+        itens={entradas}
+        erro={erro !== null}
+        carregando={carregando}
+        mensagemVazia="Não há entradas cadastradas."
         />
       </div>
 
