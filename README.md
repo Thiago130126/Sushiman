@@ -71,4 +71,15 @@ Os testes foram criados são para os serializers e para as views. Se as views cr
 O app Patch_Notes conta com testes para o Model também.
 
 # Lógica do Sistema
-Para gerenciar o estoque, é utilizado um método de livro-razão com uma estrutura FIFO para decidir em quais entradas de estoque o sistema da baixa
+Para gerenciar o estoque, é utilizado um método de livro-razão com uma estrutura FIFO para decidir em quais entradas de estoque o sistema da baixa. A proprosta é que o sistema consiga calcular quantas ingredientes, estão disponíveis, quanto foram as despesas, quanto foi faturado.
+
+# Cookies
+
+### Access Token
+Esse token está salvo em cookies e tem a duração de 5 minutosm
+
+### Refresh Token
+Esse token está também salvo cookies e tem a duração de 7 dias.
+
+### CSRF Token
+Esse token também está salvo como cookie.

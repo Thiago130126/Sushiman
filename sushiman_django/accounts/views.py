@@ -216,9 +216,17 @@ class UsersAdminViewSet(ModelViewSet):
     def change_a_staff(self, request, pk):
         # apenas super usuário podem acessar esse método
         # basicamente, ele permite alterar o valor de is_staff de outro usuário
+        
+        request_user = request.user
 
         user = self.get_object()
+
+        if(user == request_user):
+            logger.warning("Tentativa de um Super Usuario: %s; de tirar a prórpia permissão de admin da API, ID: %s", request_user.id, user.id)
+            return Response({'erro': 'Você não pode tirar a própria permissão de admin, idiota'}, status=status.HTTP_400_BAD_REQUEST)
+
         user = toggle_user_permission('is_staff', user)
+
         user.save(update_fields=["is_staff"])
 
         logger.warning("Permissão de staff alterada, ID do usuário alterado: %s", user.id)

@@ -66,7 +66,7 @@ export function useEntradaEstoqueForm({ entradaInicial }: Props) {
             body: JSON.stringify(dados),
           });
 
-      if (await handleAuthResponse(response, router)) return false;
+      if (await handleAuthResponse(response, router, "acao")) return false;
 
       if (!response.ok) {
         const resposta = await response.json().catch(() => null);

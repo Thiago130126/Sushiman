@@ -22,7 +22,7 @@ export default async function DeleteIngrediente({id, router}: useDeleteIngredien
             const dados = await response.json().catch(() => null);
             toast.error(extrairMensagem(dados) ?? "Falha ao excluir o ingrediente");
             return false;
-        } 
+        }
 
         return true;
 

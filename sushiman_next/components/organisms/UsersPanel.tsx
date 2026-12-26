@@ -1,6 +1,5 @@
 "use client";
 
-import TableUsers from "@/components/molecules/table/TableUsers";
 import GetUsers from "@/hooks/users/UsersGetTable";
 import { useState } from "react";
 import ModalMoldura from "@/components/molecules/ModalMoldura";
@@ -10,6 +9,12 @@ import ConfirmarAlteracoes from "@/components/molecules/ConfirmarAlteracoes";
 import { toggleStatus } from "@/hooks/auth/useUserEditForm";
 import { useRouter } from "next/navigation";
 import DeleteUser from "@/hooks/auth/UserDelete";
+import { Coluna } from "@/types/tables";
+import ToggleStatusButton from "../atoms/GenericTable/ToggleStatusButton";
+import ToggleAdminButton from "../atoms/GenericTable/ToggleAdminButton";
+import GenericTable from "../molecules/table/GenericTable";
+import EditarButton from "../atoms/GenericTable/EditarButton";
+import { editarButtonStyle } from "@/styles/userTable";
 
 export default function UserPanel(){
     const { usuarios, carregando, erro, setVersao } = GetUsers();
@@ -87,7 +92,7 @@ export default function UserPanel(){
                 <p>Tem certeza que deseja alterar o status is_active de <span className={destaque_nome}>{usuarioSelecionado?.first_name}</span>?</p>
             </ConfirmarAlteracoes>
         );
-    }else if(modoModal === "confirmar_deletar"){
+    }else if(modoModal === "confirmar_deletar" && usuarioSelecionado){
         conteudoModal = (
             <ConfirmarAlteracoes
             carregando={excluindo}
@@ -96,11 +101,21 @@ export default function UserPanel(){
             textoConfirmar="Sim, excluir"
             is_exclusao={true}
             >
-                <p>Tem certeza que deseja excluir <span className={destaque_nome}>{usuarioSelecionado?.first_name}</span>?</p>
+                <p>Tem certeza que deseja excluir <span className={destaque_nome}>{usuarioSelecionado.first_name}</span>?</p>
                 <p>Essa ação não pdoe ser revertida.</p>
             </ConfirmarAlteracoes>
         );
     }
+
+    const colunas: Coluna<User>[] = [
+        { titulo: "ID", valor: (e) => e.id },
+        { titulo: "Nome", valor: (e) => e.first_name },
+        { titulo: "Sobrenome", valor: (e) => e.last_name },
+        { titulo: "Email", valor: (e) => e.email },
+        { titulo: "Ativo", valor: (e) => <ToggleStatusButton is_active={e.is_active} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_active")}}/> },
+        { titulo: "Admin", valor: (e) => <ToggleAdminButton is_admin={e.is_staff} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_staff")}}/>},
+        { titulo: "Editar", valor: (e) => <EditarButton onClick={() => {setUsuarioSelecionado(e); setModoModal("form")}}/>, className:editarButtonStyle }
+    ];
 
     return(
         <section className={painel}>
@@ -109,13 +124,12 @@ export default function UserPanel(){
             </div>
 
             <div className={tabela_wrapper}>
-                <TableUsers
-                    lista_usuarios={usuarios}
-                    erro={erro !== null}
-                    carregando={carregando}
-                    onEditar={(usuario) => {setUsuarioSelecionado(usuario); setModoModal("form")}}
-                    onToggleActive={(usuario) => {setUsuarioSelecionado(usuario); setModoModal("alterar_active")}}
-                    onToggleStaff={(usuario) => {setUsuarioSelecionado(usuario); setModoModal("alterar_staff")}}
+                <GenericTable
+                colunas={colunas}
+                itens={usuarios}
+                carregando={carregando}
+                erro={erro !== null}
+                mensagemVazia="Ainda não há usuários cadastrados"
                 />
             </div>
 

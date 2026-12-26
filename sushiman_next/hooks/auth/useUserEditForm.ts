@@ -39,7 +39,11 @@ export async function toggleStatus({ userId, router, rota, status }: toggleStatu
         const response = await api.patch(`accounts/account/${userId}/change-${rota}/`);
 
         if(await handleAuthResponse(response, router, "acao")) return false;
-        if(!response.ok) throw new Error(`Falha na requisição: ${response.status}`);
+        if(!response.ok){
+            const dados = await response.json().catch(() => null);
+            toast.error(extrairMensagem(dados) ?? "Falha ao alterar permissão");
+            return false;
+        }
 
         return true;
     }catch(e: unknown){
