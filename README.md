@@ -80,3 +80,6 @@ Esse token está salvo em cookies e tem a duração de 5 minutosm
 
 ### Refresh Token
 Esse token está também salvo cookies e tem a duração de 7 dias.
+
+### CSRF Token
+Esse token também está salvo como cookie.
