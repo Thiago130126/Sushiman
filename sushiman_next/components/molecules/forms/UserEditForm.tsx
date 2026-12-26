@@ -9,13 +9,13 @@ import { toast } from "sonner";
 
 interface UserEditFormProps {
     onAtualizado: () => void;
-    usuarioIniical: User;
+    usuarioInical: User;
     onToggleStatus: () => void;
     onConfirmarExcluir: () => void;
 }
 
-export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleStatus, onConfirmarExcluir }: UserEditFormProps) {
-    const { nome, sobrenome, email, dataNascimento, staff, active, superUser, setNome, setSobrenome, setEmail, setDataNascimento, setStaff, setActive, setSuperUser } = useUserEditForm({ usuarioInicial:usuarioIniical });
+export default function UserEditForm({ onAtualizado, usuarioInical, onToggleStatus, onConfirmarExcluir }: UserEditFormProps) {
+    const { nome, sobrenome, email, dataNascimento, staff, active, superUser, setNome, setSobrenome, setEmail, setDataNascimento, setStaff, setActive, setSuperUser } = useUserEditForm({ usuarioInicial:usuarioInical });
     const router = useRouter();
 
     const container = "w-full pt-4";
@@ -35,7 +35,7 @@ export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleSta
     const acoes = "border-t border-salmao/20 pt-6 flex justify-between";
 
     const handleToggleActive = async () => {
-        const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"is-active", status:"is_active"});
+        const ok = await toggleStatus({userId:usuarioInical.id as number, router, rota:"is-active", status:"is_active"});
 
         if(ok){
             onToggleStatus();
@@ -44,7 +44,7 @@ export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleSta
     }
 
     const handleToggleStaff = async () => {
-        const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"staff", status:"is_staff"});
+        const ok = await toggleStatus({userId:usuarioInical.id as number, router, rota:"staff", status:"is_staff"});
 
         if(ok){
             onToggleStatus();
@@ -53,7 +53,7 @@ export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleSta
     }
 
     const handleToggleSuperUser = async () => {
-        const ok = await toggleStatus({userId:usuarioIniical.id as number, router, rota:"superuser", status:"is_superuser"});
+        const ok = await toggleStatus({userId:usuarioInical.id as number, router, rota:"superuser", status:"is_superuser"});
 
         if(ok){
             onToggleStatus();
@@ -66,7 +66,7 @@ export default function UserEditForm({ onAtualizado, usuarioIniical, onToggleSta
         e.preventDefault();
 
         const usuario = {
-            "id": usuarioIniical.id,
+            "id": usuarioInical.id,
             "first_name": nome,
             "last_name": sobrenome,
             "email": email,
