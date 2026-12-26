@@ -6,7 +6,7 @@ interface Props{
     onClick: () => void;
 }
 
-export default function ToogleAdminButton({ is_admin, onClick }: Props){
+export default function ToggleAdminButton({ is_admin, onClick }: Props){
     return(
         <button className={botao_icone} aria-label={is_admin ? "Desativar usuário" : "Ativar usuário"} onClick={onClick}>
             {

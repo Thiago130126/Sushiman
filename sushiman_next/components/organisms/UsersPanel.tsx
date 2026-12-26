@@ -10,8 +10,8 @@ import { toggleStatus } from "@/hooks/auth/useUserEditForm";
 import { useRouter } from "next/navigation";
 import DeleteUser from "@/hooks/auth/UserDelete";
 import { Coluna } from "@/types/tables";
-import ToogleStatusButton from "../atoms/GenericTable/ToogleStatusButton";
-import ToogleAdminButton from "../atoms/GenericTable/ToogleAdminButton";
+import ToggleStatusButton from "../atoms/GenericTable/ToggleStatusButton";
+import ToggleAdminButton from "../atoms/GenericTable/ToggleAdminButton";
 import GenericTable from "../molecules/table/GenericTable";
 import EditarButton from "../atoms/GenericTable/EditarButton";
 import { editarButtonStyle } from "@/styles/userTable";
@@ -112,8 +112,8 @@ export default function UserPanel(){
         { titulo: "Nome", valor: (e) => e.first_name },
         { titulo: "Sobrenome", valor: (e) => e.last_name },
         { titulo: "Email", valor: (e) => e.email },
-        { titulo: "Ativo", valor: (e) => <ToogleStatusButton is_active={e.is_active} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_active")}}/> },
-        { titulo: "Admin", valor: (e) => <ToogleAdminButton is_admin={e.is_staff} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_staff")}}/>},
+        { titulo: "Ativo", valor: (e) => <ToggleStatusButton is_active={e.is_active} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_active")}}/> },
+        { titulo: "Admin", valor: (e) => <ToggleAdminButton is_admin={e.is_staff} onClick={() => {setUsuarioSelecionado(e); setModoModal("alterar_staff")}}/>},
         { titulo: "Editar", valor: (e) => <EditarButton onClick={() => {setUsuarioSelecionado(e); setModoModal("form")}}/>, className:editarButtonStyle }
     ];
 
