@@ -75,3 +75,26 @@ export default function GenericTable<T extends { id: number }>({ itens, colunas,
         </table>
     );
 }
+
+
+// Esse componente é uma tabela genérica capaz de exibir os dados de qualquer tabela do banco de dados
+// Eu a criei porque estava reescrevendo o mesmo código, eu fazia a tabela para exibir os usuários, fiz o mesmo código da tabela
+// para exibir os ingredientes, e repeti o código para exibir as entradas de estoque. Agora, basta chamar essa tabela genérica.
+
+// Para usar ela, é preciso passar as props que ela espera, definir o tipo de dado que ela vai usar.
+// Aqui está um exemplo de como configurar as colunas:
+//    const colunas: Coluna<EntradaEstoque>[] = [
+//        { titulo: "Ingrediente", valor: (e) => e.ingrediente_nome },
+//        { titulo: "Editar", valor: (e) => <EditarButton onClick={() => editarEntrada(e)}/>, className:tdButton },             -> botões nas colunas
+//        { titulo: "Excluir", valor: (e) => <ExcluirButton onClick={() => excluirEntradaClick(e)}/>, className:tdButton }      -> botoões nas colunas
+//    ];
+
+// A propriedade className, é para o caso de você querer uma classe específica para a linha
+// Eu criei algumas funções utilitarias para formatação, que podem ser usados nessa tabela
+// Essas funções estão em /utils/formatar.ts
+
+// Para usa-las basta fazer isso:
+// { titulo: "Preço", valor: (e) => formatarPreco(e.preco) }
+
+// E ainda dá para combinar isso com um operador ternário assim:
+// { titulo: "Validade", valor: (e) =>  e.validade ? formatarData(e.validade) : "Sem validade"},
