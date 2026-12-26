@@ -82,7 +82,6 @@ export default function RegisterForm(){
                             value={senha} onChange={(e) => setSenha(e.target.value)}
                             className={input_senha}
                         />
-                        {erros.password && <p className="text-sm text-red-400">{erros.password[0]}</p>}
                         <button type="button" onClick={() => setMostrarSenha((v) => !v)}
                             aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
                             className={botao_olho}
@@ -90,6 +89,7 @@ export default function RegisterForm(){
                             {mostrarSenha ? <EyeOff size={20} /> : <Eye size={20} />}
                         </button>
                     </div>
+                    {erros.password && <p className="text-sm text-red-400">{erros.password[0]}</p>}
                 </div>
 
                 <label htmlFor="confirm_password" className={campo}>

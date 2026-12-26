@@ -57,7 +57,7 @@ export default function UserPanel(){
     if (modoModal === "form"){
         conteudoModal = (
             <UserEditForm
-            usuarioIniical={usuarioSelecionado as User}
+            usuarioInical={usuarioSelecionado as User}
             key={usuarioSelecionado?.id ?? "novo"}
             onAtualizado={() => {setModoModal(null); setVersao(v => v + 1)}}
             onToggleStatus={() => setVersao((v) => v + 1)}
