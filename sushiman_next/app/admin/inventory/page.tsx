@@ -3,6 +3,7 @@
 import IngredientePanel from "@/components/organisms/IngredientePanel";
 import EntradaEstoquePanel from "@/components/organisms/EntradaEstoquePanel";
 import { useState } from "react";
+import ReceitasPanel from "@/components/organisms/ReceitasPanel";
 
 export default function InventoryPainelAdmin() {
   const painel = "mx-auto max-w-6xl px-4 py-6 sm:py-8 flex flex-col gap-6";
@@ -13,6 +14,7 @@ export default function InventoryPainelAdmin() {
     <div className={painel}>
       <IngredientePanel versaoInventario={versaoInventario} onMudou={() => setVersaoInventario((v) => v + 1)}/>
       <EntradaEstoquePanel versaoInventario={versaoInventario} onMudou={() => setVersaoInventario((v) => v + 1)}/>
+      <ReceitasPanel versaoInventario={versaoInventario} onMudou={() => setVersaoInventario((v) => v + 1)}/>
     </div>
   );
 }

@@ -14,10 +14,14 @@ class ConsumoPedidoSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'pedido', 'entrada_estoque', 'ingrediente_nome', 'quantidade', 'created_at']
 
 class ItemPedidoSerializer(serializers.ModelSerializer):
+    produto_nome = serializers.ReadOnlyField(
+        source='produto.nome'
+    )
+
     class Meta:
         model = ItemPedido
-        fields = ['produto', 'pedido', 'quantidade', 'preco_unitario', 'created_at']
-        read_only_fields = ['pedido', 'preco_unitario', 'created_at']
+        fields = ['id', 'produto', 'produto_nome', 'pedido', 'quantidade', 'preco_unitario', 'created_at']
+        read_only_fields = ['id', 'pedido', 'preco_unitario', 'created_at']
 
 class PedidoSerializer(serializers.ModelSerializer):
     itens = ItemPedidoSerializer(
@@ -25,9 +29,17 @@ class PedidoSerializer(serializers.ModelSerializer):
         source='itens_pedido'
     )
 
+    cliente_nome = serializers.ReadOnlyField(
+        source='cliente.first_name'
+    )
+
+    cliente_email = serializers.ReadOnlyField(
+        source='cliente.email'
+    )
+
     class Meta:
         model = Pedido
-        fields = ['id', 'cliente', 'endereco', 'frete', 'valor_total', 'status', 'created_at', 'itens']
+        fields = ['id', 'cliente', 'cliente_nome', 'cliente_email', 'endereco', 'frete', 'valor_total', 'status', 'created_at', 'itens']
         read_only_fields = ['id', 'cliente', 'created_at', 'status', 'valor_total']
 
     def create(self, validated_data):

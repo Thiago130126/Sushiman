@@ -14,14 +14,14 @@ class ReceitaIngredienteSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReceitaIngrediente
         fields = ['id', 'receita', 'ingrediente', 'ingrediente_nome', 'unidade_medida', 'quantidade']
-        read_only_fields = ['receita']
+        read_only_fields = ['id', 'receita']
 
 class ReceitaSerializer(serializers.ModelSerializer):
     itens = ReceitaIngredienteSerializer(many=True)
 
     class Meta:
         model = Receita
-        fields = ['id', 'nome', 'itens']
+        fields = ['id', 'nome', 'created_at', 'itens']
 
     def create(self, validated_data):
         itens_data = validated_data.pop('itens')
@@ -33,6 +33,24 @@ class ReceitaSerializer(serializers.ModelSerializer):
                 ReceitaIngrediente.objects.create(receita=receita, **item_data)
 
         return receita
+
+    def update(self, instance, validated_data):
+        itens_data = validated_data.pop('itens', None)
+
+        with transaction.atomic():
+
+            for campo, valor in validated_data.items():
+                setattr(instance, campo, valor)
+            instance.save()
+
+            if itens_data is not None:
+                ReceitaIngrediente.objects.filter(receita=instance).delete()
+
+                for item_data in itens_data:
+                    ReceitaIngrediente.objects.create(receita=instance, **item_data)
+
+        return instance
+
 
 class EntradaEstoqueSerializer(serializers.ModelSerializer):
     ingrediente_nome = serializers.ReadOnlyField(source='ingrediente.nome')
