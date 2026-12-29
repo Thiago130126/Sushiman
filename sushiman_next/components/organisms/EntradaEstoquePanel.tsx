@@ -42,8 +42,7 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
   } = useIngredienteGetTable(versaoInventario);
 
   const [modoModal, setModoModal] = useState<"form" | "excluir" | null>(null);
-  const [entradaSelecionada, setEntradaSelecionada] =
-    useState<EntradaEstoque | null>(null);
+  const [entradaSelecionada, setEntradaSelecionada] = useState<EntradaEstoque | null>(null);
 
   const novaEntrada = () => {
     atualizarIngredientes((versao) => versao + 1);

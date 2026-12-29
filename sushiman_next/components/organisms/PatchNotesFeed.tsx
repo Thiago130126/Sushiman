@@ -40,12 +40,12 @@ export default function PatchNotesFeed() {
         }
     }
 
-    const handleDeletar = async () => {;
+    const handleDeletar = async () => {
 
         const ok = await Deletar({patch:patchSelecionado as PatchNote, router});
 
         if(ok){
-            toast.success("Patch note deletado com sucesso");
+            toast.success("Patch note deletado com sucesso", {id: "sucesso"});
             setVersao((v) => v + 1);
             setModoModal(null);
         }

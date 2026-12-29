@@ -4,6 +4,7 @@ from rest_framework import status
 from django.urls import reverse
 from django.contrib.auth import get_user_model
 from ...models import Ingrediente, EntradaEstoque
+from termcolor import cprint
 
 User = get_user_model()
 fake_data = faker.Faker()
@@ -212,6 +213,8 @@ class CRUDViewsTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
         data = response.data
+
+        #cprint(data, "light_green")
 
         self.assertIn("id", data)
         self.assertIn("Sushi Atum", data['nome'])

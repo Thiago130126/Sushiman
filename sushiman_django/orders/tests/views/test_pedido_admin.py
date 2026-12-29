@@ -7,6 +7,7 @@ from inventory.models import Receita, ReceitaIngrediente, Ingrediente, EntradaEs
 from products.models import Produto
 from decimal import Decimal
 from ...models import Pedido
+from termcolor import cprint
 
 fake_data = Faker()
 email_admin = fake_data.free_email()
@@ -33,7 +34,8 @@ class PedidoAdminViewTestCase(APITestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(
             email=email_admin,
-            password=senha_admin
+            password=senha_admin,
+            first_name=fake_data.first_name_female()
         )
 
         self.user = User.objects.create_user(
@@ -161,6 +163,11 @@ class PedidoAdminViewTestCase(APITestCase):
             HTTP_X_CSRFTOKEN=csrf_token
         )
 
+        data = response.data
+
+        #cprint(data, "cyan")
+
+        self.assertIn("id", data)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
     def test_falha_falta_estoque(self):
