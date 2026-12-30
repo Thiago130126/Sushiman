@@ -22,7 +22,7 @@ export default function HeaderAdmin(){
     const link_style = "rounded-md px-3 py-1.5 text-sm sm:text-base font-medium text-branco-fontes transition-colors duration-200 hover:bg-salmao/10 hover:text-salmao focus-visible:outline focus-visible:outline-1 focus-visible:outline-salmao"
     const link_atual_highlight = "text-salmao focus-visible:outline focus-visible:outline-1 focus-visible:outline-salmao"
     const div_button = "flex items-center";
-    const botao = "inline-flex items-center gap-2 rounded-md bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal transition-all duration-200 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salmao";
+    const botao = "inline-flex items-center gap-2 rounded-md bg-salmao px-4 py-2 text-sm font-semibold hover:cursor-pointer text-preto-principal transition-all duration-200 hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-salmao";
 
     const path_name = usePathname();
 

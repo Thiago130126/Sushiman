@@ -9,6 +9,9 @@ import { Plus } from "lucide-react";
 import DeletarReceita from "@/hooks/receitas/useDeleteReceita";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useIngredienteGetTable } from "@/hooks/ingrediente/useIngredienteGetTable";
+import { contadorClasses } from "@/styles/tabela";
+
 
 interface ReceitasPanelProps{
     versaoInventario: number;
@@ -23,9 +26,7 @@ const tituloWrapperClasses = "flex items-baseline gap-3";
 
 const tituloClasses = "text-2xl font-semibold text-branco-fontes";
 
-const contadorClasses = "rounded-full bg-salmao/10 px-2.5 py-0.5 text-xs font-medium text-salmao";
-
-const botaoAdicionarClasses = "inline-flex items-center justify-center gap-2 rounded-lg bg-salmao px-4 py-2 text-sm font-semibold text-preto-principal transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salmao/50 sm:w-auto";
+const botaoAdicionarClasses = "inline-flex items-center justify-center gap-2 rounded-lg bg-salmao px-4 py-2 hover:cursor-pointer text-sm font-semibold text-preto-principal transition hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salmao/50 sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed";
 
 const destaque_nome = "rounded bg-salmao/10 px-1.5 py-0.5 font-semibold text-salmao";
 
@@ -34,6 +35,8 @@ export default function ReceitasPanel({ versaoInventario, onMudou }: ReceitasPan
     const [modoModal, setModoModal] = useState<"form" | "excluir" | null>(null);
     const [receitaSelecionada, setReceitaSelecionada] = useState<Receita | null>(null);
     const router = useRouter();
+
+    const { ingredientes, carregando: carregandoIngredientes } = useIngredienteGetTable(versaoInventario);
 
     const abrirCriar = () => {
         setReceitaSelecionada(null);
@@ -58,6 +61,7 @@ export default function ReceitasPanel({ versaoInventario, onMudou }: ReceitasPan
             toast.success("Patch note deletado com sucesso", {id: "sucesso"});
             setVersao((v) => v + 1);
             setModoModal(null);
+            onMudou();
         }
     }
 
@@ -95,7 +99,9 @@ export default function ReceitasPanel({ versaoInventario, onMudou }: ReceitasPan
                     )}
                 </div>
 
-                <button type="button" onClick={abrirCriar} className={botaoAdicionarClasses}>
+                <button type="button" onClick={abrirCriar} className={botaoAdicionarClasses}
+                    disabled={carregandoIngredientes || ingredientes.length === 0}
+                >
                         <Plus size={16} aria-hidden="true" />
                         Adicionar receita
                 </button>

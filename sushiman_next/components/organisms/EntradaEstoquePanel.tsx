@@ -13,7 +13,7 @@ import ConfirmarAlteracoes from "../molecules/ConfirmarAlteracoes";
 import { Coluna } from "@/types/tables";
 import UnidadeMedida from "../atoms/GenericTable/UnidadeMedida";
 import GenericTable from "../molecules/table/GenericTable";
-import { tdId, tdButton } from "@/styles/tabela";
+import { tdId, tdButton, contadorClasses } from "@/styles/tabela";
 import { formatarPreco, formatarData, formatarQuantidade } from "@/utils/formatar";
 import EditarButton from "../atoms/GenericTable/EditarButton";
 import ExcluirButton from "../atoms/GenericTable/ExcluirButton";
@@ -112,7 +112,7 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
     { titulo: "Quantidade", valor: (e) => formatarQuantidade(e.quantidade) },
     { titulo: "Unidade de Medida", valor: (e) => <UnidadeMedida valor={e.unidade_medida}/> },
     { titulo: "Preço", valor: (e) => formatarPreco(e.preco) },
-    { titulo: "Validade", valor: (e) =>  e.validade ? formatarData(e.validade) : "Sem validade"},
+    { titulo: "Validade", valor: (e) =>  e.validade ? formatarData(e.validade) : "Sem validade" },
     { titulo: "Editar", valor: (e) => <EditarButton onClick={() => editarEntrada(e)}/>, className:tdButton },
     { titulo: "Excluir", valor: (e) => <ExcluirButton onClick={() => excluirEntradaClick(e)}/>, className:tdButton }
   ];
@@ -122,7 +122,10 @@ export default function EntradaEstoquePanel({ versaoInventario, onMudou }: Entra
     <section className={painel}>
       <div className={barraTitulo}>
         <h2 className="text-lg font-semibold sm:text-xl">
-          Entradas de estoque {entradas.length}
+          Entradas de estoque
+          {!carregando && !erro && (
+            <span className={contadorClasses}>{entradas.length}</span>
+          )}
         </h2>
 
         <button

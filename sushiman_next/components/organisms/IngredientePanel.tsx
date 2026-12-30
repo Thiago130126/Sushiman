@@ -8,7 +8,7 @@ import { Ingrediente } from "@/types/ingrediente";
 import { Coluna } from "@/types/tables";
 import UnidadeMedida from "../atoms/GenericTable/UnidadeMedida";
 import GenericTable from "../molecules/table/GenericTable";
-import { tdId, tdButton } from "@/styles/tabela";
+import { tdId, tdButton, contadorClasses } from "@/styles/tabela";
 import EditarButton from "../atoms/GenericTable/EditarButton";
 import ExcluirButton from "../atoms/GenericTable/ExcluirButton";
 import { marcacao } from "@/styles/tabela";
@@ -82,7 +82,12 @@ export default function IngredientePanel({ versaoInventario, onMudou }: Ingredie
     return(
         <section className={painel}>
             <div className={barra_titulo}>
-                <h2 className={titulo}>Ingredientes {ingredientes.length}</h2>
+                <h2 className={titulo}>
+                    Ingredientes
+                    {!carregando && !erro && (
+                        <span className={contadorClasses}>{ingredientes.length}</span>
+                    )}
+                </h2>
                 <button className={botao} onClick={() => {setIngredienteSelecionado(null); setModoModal("form")}}>
                     Adicionar
                 </button>
