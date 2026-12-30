@@ -33,9 +33,9 @@ const cardBodyClasses = "flex-1 px-4 py-3";
 
 const cardFooterClasses = "flex gap-2 border-t border-white/10 px-4 py-3";
 
-const botaoEditarClasses = "inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-salmao/60 px-3 py-2 text-sm font-medium text-salmao transition hover:bg-salmao/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salmao/50";
+const botaoEditarClasses = "inline-flex flex-1 hover:cursor-pointer items-center justify-center gap-2 rounded-lg border border-salmao/60 px-3 py-2 text-sm font-medium text-salmao transition hover:bg-salmao/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-salmao/50";
 
-const botaoExcluirClasses = "inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-red-500/30 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40";
+const botaoExcluirClasses = "inline-flex flex-1 hover:cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-500/30 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-500/10 hover:text-red-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40";
 
 export default function ReceitasCard({ receitas, carregando, erro, onEditar, onExcluir }: ReceitasCardProps) {
     if (carregando) {
@@ -90,12 +90,12 @@ export default function ReceitasCard({ receitas, carregando, erro, onEditar, onE
 
             <footer className={cardFooterClasses}>
                 <button type="button" onClick={() => onEditar(receita)} className={botaoEditarClasses}>
-                <Pencil size={16} aria-hidden="true" />
-                Editar
+                    <Pencil size={16} aria-hidden="true" />
+                    Editar
                 </button>
                 <button type="button" onClick={() => onExcluir(receita)} className={botaoExcluirClasses}>
-                <Trash2 size={16} aria-hidden="true" />
-                Excluir
+                    <Trash2 size={16} aria-hidden="true" />
+                    Excluir
                 </button>
             </footer>
             </article>

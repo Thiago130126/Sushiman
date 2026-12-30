@@ -15,6 +15,7 @@ import ToggleAdminButton from "../atoms/GenericTable/ToggleAdminButton";
 import GenericTable from "../molecules/table/GenericTable";
 import EditarButton from "../atoms/GenericTable/EditarButton";
 import { editarButtonStyle } from "@/styles/userTable";
+import { contadorClasses } from "@/styles/tabela";
 
 export default function UserPanel(){
     const { usuarios, carregando, erro, setVersao } = GetUsers();
@@ -120,7 +121,12 @@ export default function UserPanel(){
     return(
         <section className={painel}>
             <div className={barra_titulo}>
-                <h2 className={titulo}>Usuários {usuarios.length}</h2>
+                <h2 className={titulo}>
+                    Usuários
+                    {!carregando && !erro && (
+                        <span className={contadorClasses}>{usuarios.length}</span>
+                    )}
+                </h2>
             </div>
 
             <div className={tabela_wrapper}>

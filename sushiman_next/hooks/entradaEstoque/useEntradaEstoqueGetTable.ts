@@ -16,8 +16,6 @@ export function useEntradaEstoqueGetTable(versaoInventario: number) {
     let ativo = true;
 
     async function carregarEntradas() {
-      setCarregando(true);
-      setErro(null);
 
       try {
         const response = await api.get("inventory/entradas/");
@@ -39,8 +37,7 @@ export function useEntradaEstoqueGetTable(versaoInventario: number) {
           setEntradas(lista);
         }
       } catch (error) {
-        const mensagem =
-          error instanceof Error ? error.message : "Erro ao carregar entradas.";
+        const mensagem = error instanceof Error ? error.message : "Erro ao carregar entradas.";
 
         if (ativo) {
           setErro(mensagem);
