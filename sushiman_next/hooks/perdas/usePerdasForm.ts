@@ -66,8 +66,8 @@ export default function usePerdasForm(perdaInicial?: Perdas){
             
             return true;
         }catch(e: unknown){
-            console.log(e instanceof Error ? e.message : "Falha ao salvar entrada.");
-            setErro(e instanceof Error ? e.message : "Falha ao salvar entrada.");
+            console.log(e instanceof Error ? e.message : "Falha ao salvar perda.");
+            setErro(e instanceof Error ? e.message : "Falha ao salvar perda.");
             return false;
         }finally{
             setSalvando(false);

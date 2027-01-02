@@ -15,6 +15,7 @@ import { marcacao } from "@/styles/tabela";
 import ConfirmarAlteracoes from "../molecules/ConfirmarAlteracoes";
 import DeleteIngrediente from "@/hooks/ingrediente/useIngredienteDelete";
 import { useRouter } from "next/navigation";
+import { formatarQuantidade } from "@/utils/formatar";
 
 interface IngredientePanelProps{
     versaoInventario: number;
@@ -74,6 +75,7 @@ export default function IngredientePanel({ versaoInventario, onMudou }: Ingredie
     const colunas: Coluna<Ingrediente>[] = [
         { titulo: "ID", valor: (e) => e.id, className:tdId },
         { titulo: "Nome", valor: (e) => e.nome },
+        { titulo: "Quantidade em Estoque", valor: (e) => formatarQuantidade(e.quantidade_estoque) },
         { titulo: "Unidade de Medida", valor: (e) => <UnidadeMedida valor={e.unidade_medida}/>},
         { titulo: "Editar", valor: (e) => <EditarButton onClick={() => ClickEditar(e)}/>, className:tdButton },
         { titulo: "Excluir", valor: (e) => <ExcluirButton onClick={(() => ClickExcluir(e))}/>, className:tdButton}

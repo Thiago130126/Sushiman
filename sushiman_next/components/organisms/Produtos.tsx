@@ -1,5 +1,6 @@
 import { useProdutos } from "@/hooks/produto/useProduto";
 import LoadingPage from "../pages/Loading";
+import { formatarPreco } from "@/utils/formatar";
 
 export default function ListaProdutos(){
     const { produtos, carregando, erro } = useProdutos();
@@ -20,7 +21,7 @@ export default function ListaProdutos(){
             {produtos.map((produto) => (
                 <li key={produto.id}>
                     <strong>{produto.nome}</strong>
-                    {produto.preco !== undefined && <span> - R$ {produto.preco.toFixed(2)}</span> }
+                    {produto.preco !== undefined && <span> - {formatarPreco(String(produto.preco))}</span> }
                     {produto.descricao && <p>{produto.descricao}</p>}
                 </li>
             ))}

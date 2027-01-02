@@ -16,7 +16,7 @@ export function useProdutos(){
     useEffect(() => {
         async function load() {
             try{
-                const response = await api.get("products/");
+                const response = await api.get("products/cardapio/produtos/");
                 if (!response.ok){
                     throw new Error(`Falha ao carregar os produtos: ${response.status}`);
                 }

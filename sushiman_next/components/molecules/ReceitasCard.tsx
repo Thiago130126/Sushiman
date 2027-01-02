@@ -4,7 +4,6 @@ import { formatarQuantidade } from "@/utils/formatar";
 import { Pencil, Trash2 } from "lucide-react";
 import LoaderSection from "./LoaderSection";
 import FalhaRequisicao from "../atoms/FalhaRequisicao";
-import { formatarData } from "@/utils/formatar";
 import DateText from "@/components/atoms/patch_notes/Date";
 
 interface ReceitasCardProps{
@@ -64,42 +63,42 @@ export default function ReceitasCard({ receitas, carregando, erro, onEditar, onE
 
     return (
         <section className={gridClasses}>
-        {receitas.map((receita) => (
-            <article key={receita.id} className={cardClasses}>
-            <header className={cardHeaderClasses}>
-                <h3 className={cardTituloClasses}>{receita.nome}</h3>
-                <time dateTime={receita.created_at} className={cardDataClasses}>
-                    Criada em <DateText data={receita.created_at}/>
-                </time>
-            </header>
+            {receitas.map((receita) => (
+                <article key={receita.id} className={cardClasses}>
+                    <header className={cardHeaderClasses}>
+                        <h3 className={cardTituloClasses}>{receita.nome}</h3>
+                        <time dateTime={receita.created_at} className={cardDataClasses}>
+                            Criada em <DateText data={receita.created_at}/>
+                        </time>
+                    </header>
 
-            <div className={cardBodyClasses}>
-                <ListBlock
-                itens={receita.itens}
-                mensagemVazia="Receita sem ingredientes"
-                renderItem={(item) => (
-                    <>
-                    <span className="truncate">{item.ingrediente_nome}</span>
-                    <span className="shrink-0 font-medium text-branco-precos">
-                        {formatarQuantidade(item.quantidade)} {item.unidade_medida}
-                    </span>
-                    </>
-                )}
-                />
-            </div>
+                    <div className={cardBodyClasses}>
+                        <ListBlock
+                        itens={receita.itens}
+                        mensagemVazia="Receita sem ingredientes"
+                        renderItem={(item) => (
+                            <>
+                            <span className="truncate">{item.ingrediente_nome}</span>
+                            <span className="shrink-0 font-medium text-branco-precos">
+                                {formatarQuantidade(item.quantidade)} {item.unidade_medida}
+                            </span>
+                            </>
+                        )}
+                        />
+                    </div>
 
-            <footer className={cardFooterClasses}>
-                <button type="button" onClick={() => onEditar(receita)} className={botaoEditarClasses}>
-                    <Pencil size={16} aria-hidden="true" />
-                    Editar
-                </button>
-                <button type="button" onClick={() => onExcluir(receita)} className={botaoExcluirClasses}>
-                    <Trash2 size={16} aria-hidden="true" />
-                    Excluir
-                </button>
-            </footer>
-            </article>
-        ))}
+                    <footer className={cardFooterClasses}>
+                        <button type="button" onClick={() => onEditar(receita)} className={botaoEditarClasses}>
+                            <Pencil size={16} aria-hidden="true" />
+                            Editar
+                        </button>
+                        <button type="button" onClick={() => onExcluir(receita)} className={botaoExcluirClasses}>
+                            <Trash2 size={16} aria-hidden="true" />
+                            Excluir
+                        </button>
+                    </footer>
+                </article>
+            ))}
         </section>
     );
 }

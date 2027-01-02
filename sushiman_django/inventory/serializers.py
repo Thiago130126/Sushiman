@@ -3,9 +3,13 @@ from .models import Ingrediente, Receita, ReceitaIngrediente, EntradaEstoque, Pe
 from django.db import transaction
 
 class IngredienteSerializer(serializers.ModelSerializer):
+    quantidade_estoque = serializers.DecimalField(
+        max_digits=12, decimal_places=3, read_only=True
+    )
+
     class Meta:
         model = Ingrediente
-        fields = ['id', 'nome', 'unidade_medida',]
+        fields = ['id', 'nome', 'quantidade_estoque', 'unidade_medida',]
 
 class ReceitaIngredienteSerializer(serializers.ModelSerializer):
     ingrediente_nome = serializers.ReadOnlyField(source='ingrediente.nome')
