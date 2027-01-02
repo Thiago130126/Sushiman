@@ -85,10 +85,10 @@ export default function PerdasForm({ perdaInicial, onSalvo }: PerdasFormProps){
                     <input
                         id="quantidade"
                         type="number"
-                        step="any"
-                        min="0"
+                        step="0.001"
+                        min="0.001"
                         placeholder="0"
-                        value={formatarQuantidade(quantidade)}
+                        value={quantidade}
                         onChange={(e) => setQuantidade(e.target.value)}
                         className={inputClasses}
                         required
